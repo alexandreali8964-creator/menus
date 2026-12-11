@@ -438,6 +438,7 @@ document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.id==
 document.addEventListener("change",function(e){if(e.target.dataset.hm){var h2=decodeURIComponent(e.target.dataset.hm);st.o.hm=st.o.hm||{};st.o.hm[h2]=e.target.checked?1:0;save();view();return}var k=e.target.dataset.k;if(k){st.c[k]=e.target.checked;save()}});
 view();listen();askPP();
 </script>
+<script src="corriger.js"></script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()});document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false});</script>
 </body>
 </html>
