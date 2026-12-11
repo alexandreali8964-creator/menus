@@ -270,6 +270,8 @@ if(window.RXRE)for(var k1 in RXRE)RXR[k1]=RXRE[k1];
 Object.keys(RX).forEach(function(i){var o=R["n"+i];if(!o)return;var x=RX[i];o.t=x.t;o.i=x.i;o.s=x.s;o.src=x.src;delete o.nr});
 Object.keys(RXR).forEach(function(k){var o=R[k];if(!o)return;var x=RXR[k];o.t=x.t;o.i=x.i;o.s=x.s;o.src=x.src});
 if(window.RQ)for(var k3 in RQ){R[k3]=RQ[k3];R[k3].pend=1}
+var ARB=/tajine|tagine|couscous|merguez|harissa|kefta|kefte|kofta|pastilla|harira|chorba|chakchouka|shakshuka|chermoula|maroc|tunisi|alg[ée]ri|liban|houmous|hummus|falafel|chawarma|shawarma|kebab|kébab|taboul|baba.?gan|moutabal|mezze|meze|fattouch|kibbe|zaalouk|méchoui|mechoui|oriental|tfaya|loubia|libyen|égypt|syrien|turc|turque|perse|iranien|irakien|yéménite|arabe|d[öo]ner|lahmacun|(?:^|[^a-zà-ÿ])pide|k[öo]fte|b[öo]rek|kumpir|iskender|g[öo]zleme|menemen|imam bayildi|dolma|sarma/i;
+var ARBX=[];for(var k4 in R)if(k4!="dim"&&(["ma","dz","tn","lb","me","ar","tr","mo"].indexOf(R[k4].p)>=0||ARB.test(R[k4].n+" "+(R[k4].h||"")))){ARBX.push(R[k4].n);delete R[k4]}
 function av(k){return !R[k].pend||(st.o.ok||{})[k]===1}
 function rest(){var O=st.o.ok||{};return Object.keys(R).filter(function(k){return R[k].pend&&O[k]===undefined})}
 function disc(){var o=document.querySelector(".pp");if(o)o.remove();var O=st.o.ok||{},first=!Object.keys(R).some(function(k){return R[k].pend&&O[k]!==undefined});var d=document.createElement("div");d.className="pp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
@@ -292,7 +294,7 @@ ui();
 function opt(l,a,cur){return '<div class="ch">'+l.map(function(x){return '<button data-a="'+a+'" data-v="'+x[1]+'" aria-pressed="'+(cur==x[1])+'">'+x[0]+'</button>'}).join("")+'</div>'}
 function prmAff(){return '<div class="pm"><h2>Affichage</h2><p class="mt">Taille du texte</p>'+opt([["Normal",0],["Grand",1],["Très grand",2]],"fs",FS)+'<p class="mt">Couleurs</p>'+opt([["Auto",""],["Clair","light"],["Sombre","dark"]],"th",TH)+'<p class="mt" style="font-size:13px">Réglé sur ce téléphone seulement.</p></div>'}
 var st;
-function load(){st=def();try{var x=JSON.parse(localStorage.getItem(SK())||"null");if(x&&x.M&&x.M.length==7&&x.M.every(function(k){return !k||R[k]})){st.M=x.M;st.c=x.c||{};st.v=0;if(x.o)st.o=x.o}}catch(e){}}
+function load(){st=def();try{var x=JSON.parse(localStorage.getItem(SK())||"null");if(x&&x.M&&x.M.length==7&&(x.M=x.M.map(function(k){return k&&R[k]?k:null}))){st.M=x.M;st.c=x.c||{};st.v=0;if(x.o)st.o=x.o}}catch(e){}}
 load();
 function save(){try{localStorage.setItem(SK(),JSON.stringify({M:st.M,c:st.c,o:st.o}))}catch(e){}if(!DEMO)push()}
 function startDemo(){var ok=JSON.parse(JSON.stringify(st.o.ok||{}));if(!DEMO)save();DEMO=1;try{localStorage.setItem("mcmode","demo")}catch(e){}st=def();st.o.ok=ok;save();view();window.scrollTo(0,0)}
@@ -378,7 +380,7 @@ try{code=(localStorage.getItem("fc")||"").replace(/[^a-z0-9-]/g,"")}catch(e){}
 try{if(window.supabase&&SB_URL.indexOf("https://")==0)sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
 function snap(){return {M:st.M,c:st.c,o:st.o}}
 function push(){if(!sb||!code)return;clearTimeout(tm);tm=setTimeout(function(){sb.from("foyers").upsert({code:code,data:snap(),updated_at:new Date().toISOString()}).then(function(){})},400)}
-function apply(d){if(!d||!d.M||d.M.length!=7||!d.M.every(function(k){return !k||R[k]}))return;if(DEMO){try{localStorage.setItem("mc",JSON.stringify({M:d.M,c:d.c||{},o:d.o||{}}))}catch(e){}return}var first=!st.M;st.M=d.M;st.c=d.c||{};if(d.o)st.o=d.o;try{localStorage.setItem("mc",JSON.stringify(snap()))}catch(e){}if(first)st.v=0;if(st.v!=2)view()}
+function apply(d){if(!d||!d.M||d.M.length!=7||!(d.M=d.M.map(function(k){return k&&R[k]?k:null})))return;if(DEMO){try{localStorage.setItem("mc",JSON.stringify({M:d.M,c:d.c||{},o:d.o||{}}))}catch(e){}return}var first=!st.M;st.M=d.M;st.c=d.c||{};if(d.o)st.o=d.o;try{localStorage.setItem("mc",JSON.stringify(snap()))}catch(e){}if(first)st.v=0;if(st.v!=2)view()}
 function listen(){if(!sb||!code)return;if(ch)sb.removeChannel(ch);sb.from("foyers").select("data").eq("code",code).maybeSingle().then(function(r){if(r.data&&r.data.data)apply(r.data.data);else if(st.M)push()});ch=sb.channel("f-"+code).on("postgres_changes",{event:"*",schema:"public",table:"foyers",filter:"code=eq."+code},function(p){if(p.new&&p.new.data)apply(p.new.data)}).subscribe()}
 function join(v){v=(v||"").trim().toLowerCase().replace(/[^a-z0-9-]/g,"");if(v.length<6||!sb)return;code=v;try{localStorage.setItem("fc",code)}catch(e){}listen();view()}
 function leave(){if(ch&&sb)sb.removeChannel(ch);ch=null;code="";try{localStorage.removeItem("fc")}catch(e){}view()}
