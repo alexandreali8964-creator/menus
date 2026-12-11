@@ -1,6 +1,6 @@
 {
- "name": "Princesse 1.0",
- "short_name": "Princesse 1.0",
+ "name": "Princesse",
+ "short_name": "Princesse",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
