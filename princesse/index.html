@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Princesse">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Princesse 1.0">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#a8322a">
 <title>Princesse 1.0</title>
 <meta name="claude:search" content="Application de menus de la semaine pour deux : propose les dîners selon les jours et les envies, construit la liste de courses par rayon et guide chaque recette pas à pas avec minuteurs. Style chaleureux de brasserie belge, bandeau ardoise et planche en bois. Planificateur de repas, liste de courses, livre de recettes. Inclut des plats rapides à moitié faits maison : gnocchis, tortellinis, wraps et pizzas sur pâte toute prête.">
@@ -269,6 +269,7 @@ Object.keys(RX).forEach(function(i){var o=R["n"+i];if(!o)return;var x=RX[i];o.t=
 Object.keys(RXR).forEach(function(k){var o=R[k];if(!o)return;var x=RXR[k];o.t=x.t;o.i=x.i;o.s=x.s;o.src=x.src});
 if(window.RQ)for(var k2 in RQ)R[k2]=RQ[k2];
 if(window.RP)for(var k3 in RP){R[k3]=RP[k3];R[k3].pend=1}
+for(var k4 in R)if(k4!="dim"&&(R[k4].p=="ma"||/tajine|tagine|couscous/i.test(R[k4].n)))delete R[k4];
 var PK=["be","fr","it","as","mx","es"];
 function av(k){return (st.o.lv||{})[k]!==-1&&(!R[k].pend||(st.o.ok||{})[k]===1)}
 function pr(k){return ((st.o.lv||{})[k]===1)?-0.6:(/^[xy]\d/.test(k)?0:0.5)}
@@ -290,7 +291,7 @@ ui();
 function opt(l,a,cur){return '<div class="ch">'+l.map(function(x){return '<button data-a="'+a+'" data-v="'+x[1]+'" aria-pressed="'+(cur==x[1])+'">'+x[0]+'</button>'}).join("")+'</div>'}
 function prmAff(){return '<div class="pm"><h2>Affichage</h2><p class="mt">Taille du texte</p>'+opt([["Normal",0],["Grand",1],["Très grand",2]],"fs",FS)+'<p class="mt">Couleurs</p>'+opt([["Auto",""],["Clair","light"],["Sombre","dark"]],"th",TH)+'<p class="mt" style="font-size:13px">Réglé sur ce téléphone seulement.</p></div>'}
 var st;
-function load(){st=def();try{var x=JSON.parse(localStorage.getItem(SK())||"null");if(x&&x.o)st.o=x.o;if(x&&x.M&&x.M.length==7&&x.M.every(function(k){return !k||R[k]})){st.M=x.M;st.c=x.c||{};st.v=0}}catch(e){}
+function load(){st=def();try{var x=JSON.parse(localStorage.getItem(SK())||"null");if(x&&x.o)st.o=x.o;if(x&&x.M&&x.M.length==7&&(x.M=x.M.map(function(k){return k&&R[k]?k:null}))){st.M=x.M;st.c=x.c||{};st.v=0}}catch(e){}
 if(!st.o.m2){st.o.m2=1;st.o.tm=[20,20,20,20,20,20,20];st.o.p=st.o.p||{};if(st.o.p.mx===undefined)st.o.p.mx=1;if(st.o.p.es===undefined)st.o.p.es=1}}
 load();
 function save(){try{localStorage.setItem(SK(),JSON.stringify({M:st.M,c:st.c,o:st.o}))}catch(e){}if(!DEMO)push()}
@@ -389,7 +390,7 @@ try{code=(localStorage.getItem("fc2")||"").replace(/[^a-z0-9-]/g,"")}catch(e){}
 try{if(window.supabase&&SB_URL.indexOf("https://")==0)sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
 function snap(){return {M:st.M,c:st.c,o:st.o}}
 function push(){if(!sb||!code)return;clearTimeout(tm);tm=setTimeout(function(){sb.from("foyers").upsert({code:"f2-"+code,data:snap(),updated_at:new Date().toISOString()}).then(function(){})},400)}
-function apply(d){if(!d||!d.M||d.M.length!=7||!d.M.every(function(k){return !k||R[k]}))return;if(DEMO){try{localStorage.setItem("mc2",JSON.stringify({M:d.M,c:d.c||{},o:d.o||{}}))}catch(e){}return}var first=!st.M;st.M=d.M;st.c=d.c||{};if(d.o){st.o=d.o;if(!st.o.m2){st.o.m2=1;st.o.tm=[20,20,20,20,20,20,20];st.o.p=st.o.p||{};if(st.o.p.mx===undefined)st.o.p.mx=1;if(st.o.p.es===undefined)st.o.p.es=1;push()}}try{localStorage.setItem("mc2",JSON.stringify(snap()))}catch(e){}if(first)st.v=0;if(st.v!=2)view()}
+function apply(d){if(!d||!d.M||d.M.length!=7||!(d.M=d.M.map(function(k){return k&&R[k]?k:null})))return;if(DEMO){try{localStorage.setItem("mc2",JSON.stringify({M:d.M,c:d.c||{},o:d.o||{}}))}catch(e){}return}var first=!st.M;st.M=d.M;st.c=d.c||{};if(d.o){st.o=d.o;if(!st.o.m2){st.o.m2=1;st.o.tm=[20,20,20,20,20,20,20];st.o.p=st.o.p||{};if(st.o.p.mx===undefined)st.o.p.mx=1;if(st.o.p.es===undefined)st.o.p.es=1;push()}}try{localStorage.setItem("mc2",JSON.stringify(snap()))}catch(e){}if(first)st.v=0;if(st.v!=2)view()}
 function listen(){if(!sb||!code)return;if(ch)sb.removeChannel(ch);sb.from("foyers").select("data").eq("code","f2-"+code).maybeSingle().then(function(r){if(r.data&&r.data.data)apply(r.data.data);else if(st.M)push()});ch=sb.channel("f2-"+code).on("postgres_changes",{event:"*",schema:"public",table:"foyers",filter:"code=eq.f2-"+code},function(p){if(p.new&&p.new.data)apply(p.new.data)}).subscribe()}
 function join(v){v=(v||"").trim().toLowerCase().replace(/[^a-z0-9-]/g,"");if(v.length<6||!sb)return;code=v;try{localStorage.setItem("fc2",code)}catch(e){}listen();view()}
 function leave(){if(ch&&sb)sb.removeChannel(ch);ch=null;code="";try{localStorage.removeItem("fc2")}catch(e){}view()}
