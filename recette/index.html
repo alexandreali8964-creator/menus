@@ -58,6 +58,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .pp{position:fixed;inset:0;z-index:50;background:rgba(20,14,10,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .ppb{background:var(--card);color:var(--ink);border-radius:16px;padding:22px 20px;max-width:380px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .ppb h2{margin-top:0}
+.qk{max-width:440px;max-height:88vh;display:flex;flex-direction:column;padding:18px 16px}.qk .ql{overflow:auto;flex:1;margin:0 -4px;padding:0 4px}.qk h3{margin:14px 0 4px;font:800 16px Bitter,Georgia,serif;color:var(--acc)}.qi{display:flex;gap:10px;align-items:flex-start;padding:10px;margin:6px 0;background:var(--card);border:1px solid var(--ln);border-radius:12px;cursor:pointer}.qi:has(input:checked){border-color:var(--acc);background:var(--tint)}.qi input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--acc)}.qi .em{font-size:28px;line-height:1;flex:none}.qi b{display:block}.qi small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.qi a{color:var(--acc)}.qt{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--och);color:var(--on);margin-left:6px;vertical-align:1px}
+.dban{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:8px 0 14px;background:var(--tint);border:2px dashed var(--acc);border-radius:14px}.dban span{flex:1}.dban button{min-height:44px}
+
 .ppr{display:flex;gap:10px;margin-top:14px}
 .ppr button{flex:1;min-height:52px;font-size:17px}
 .pk{max-height:86vh;display:flex;flex-direction:column}
@@ -69,6 +72,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .pi.on{border-color:var(--acc);background:var(--tint)}
 .pi small{color:var(--mut);font-size:13px}
 .day i.fx{background:var(--acc)}
+.ad{display:flex;gap:8px;margin:6px 0}
+.ad input{flex:1;font:16px "Nunito Sans",system-ui,sans-serif;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--card);color:var(--ink)}
+.xd{background:none;border:0;color:var(--mut);font-size:18px;width:40px;height:40px;cursor:pointer;flex:none}
 .nt{margin-top:20px;font-size:14px;color:var(--mut);background:var(--tint);border-left:4px solid var(--och);padding:10px 12px;border-radius:0 8px 8px 0}
 @media(max-width:420px){h1{font-size:30px}.row{grid-template-columns:70px minmax(0,1fr);gap:4px 10px}.day{font-size:15px;padding:16px 8px}}
 </style>
@@ -130,6 +136,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script src="recettes.js"></script>
+<script src="rapides.js"></script>
 <script>
 var SB_URL="https://nkepglboqgkcwbxvkztf.supabase.co",SB_KEY="sb_publishable_bXayxzX_5Bt9jZ0aTcocrQ_KLg5j_aA";
 var PN={be:"Belgique",fr:"France",it:"Italie",as:"Asie",es:"Espagne",mx:"Mexique",ma:"Maroc"};
@@ -204,6 +211,20 @@ if(window.RXE)for(var k0 in RXE)RX[k0]=RXE[k0];
 if(window.RXRE)for(var k1 in RXRE)RXR[k1]=RXRE[k1];
 Object.keys(RX).forEach(function(i){var o=R["n"+i];if(!o)return;var x=RX[i];o.t=x.t;o.i=x.i;o.s=x.s;o.src=x.src;delete o.nr});
 Object.keys(RXR).forEach(function(k){var o=R[k];if(!o)return;var x=RXR[k];o.t=x.t;o.i=x.i;o.s=x.s;o.src=x.src});
+if(window.RQ)for(var k3 in RQ){R[k3]=RQ[k3];R[k3].pend=1}
+function av(k){return !R[k].pend||(st.o.ok||{})[k]===1}
+function rest(){var O=st.o.ok||{};return Object.keys(R).filter(function(k){return R[k].pend&&O[k]===undefined})}
+function disc(){var o=document.querySelector(".pp");if(o)o.remove();var O=st.o.ok||{},first=!Object.keys(R).some(function(k){return R[k].pend&&O[k]!==undefined});var d=document.createElement("div");d.className="pp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+var h='<div class="ppb qk"><h2>⚡ Plats rapides à découvrir</h2><p class="mt" style="margin:0">Cochez ceux qui vous tentent : ils pourront sortir dans vos menus. Les autres restent de côté.</p><div class="ql">';
+["be","fr","it","as"].forEach(function(p){var l=Object.keys(R).filter(function(k){return R[k].pend&&R[k].p==p}).sort(function(a,b){return R[a].t-R[b].t});if(!l.length)return;h+='<h3>'+PN[p]+'</h3>'+l.map(function(k){var r=R[k],on=first?false:O[k]===1;return '<label class="qi"><input type="checkbox" data-q="'+k+'"'+(on?' checked':'')+'><span class="em">'+(r.e||"🍽️")+'</span><span><b>'+r.n+'<span class="qt">'+r.t+' min</span></b><small>'+r.h+'</small><small>Recette : <a href="'+r.src[1]+'" target="_blank" rel="noopener">'+r.src[0]+'</a></small></span></label>'}).join("")});
+h+='</div><p class="mt qc" style="margin:10px 0 0"></p><div class="ppr" style="margin-top:8px"><button class="g" data-x="close">Plus tard</button><button class="b" data-x="ok">Valider</button></div></div>';d.innerHTML=h;document.body.appendChild(d);
+function cnt(){var n=d.querySelectorAll("input[data-q]:checked").length;d.querySelector(".qc").textContent=n?n+' plat'+(n>1?'s':'')+' coché'+(n>1?'s':''):'Aucun plat coché pour l’instant.'}cnt();
+d.addEventListener("change",function(e){if(e.target.dataset.q){e.stopPropagation();cnt()}});
+d.addEventListener("click",function(e){if(e.target===d){d.remove();return}var b=e.target.closest("button");if(!b)return;e.stopPropagation();var x=b.dataset.x;if(x=="close"){d.remove();view();return}
+if(x=="ok"){st.o.ok=st.o.ok||{};var g=0;d.querySelectorAll("input[data-q]").forEach(function(c){st.o.ok[c.dataset.q]=c.checked?1:0;if(c.checked)g++});save();d.querySelector(".ppb").innerHTML='<div style="text-align:center"><div style="font-size:60px">'+(g?'🎉':'👌')+'</div><h2>'+(g?g+' plat'+(g>1?'s':'')+' ajouté'+(g>1?'s':'')+' !':'Aucun plat ajouté')+'</h2><p class="mt">'+(g?'Ils peuvent maintenant sortir dans vos menus et dans « Choisir ». Pensez à mettre 20 min sur vos soirs pressés dans les réglages.':'Vous pourrez revoir vos choix dans les réglages.')+'</p><div class="ppr"><button class="b" data-x="close">Super</button></div></div>';return}});}
+function dban(){var n=rest().length;return n?'<div class="dban"><span>⚡ <b>'+n+' plat'+(n>1?'s':'')+' rapide'+(n>1?'s':'')+'</b> à découvrir</span><button class="b" data-a="disc">Découvrir</button></div>':''}
+function kept(){var O=st.o.ok||{},n=Object.keys(O).filter(function(k){return O[k]===1&&R[k]}).length,m=Object.keys(O).filter(function(k){return O[k]===0&&R[k]}).length;return (n||m)?'<p class="mt">Plats rapides : '+n+' ajouté'+(n>1?'s':'')+', '+m+' laissé'+(m>1?'s':'')+' de côté. <button class="g" data-a="disc">Revoir mes choix</button></p>':''}
+
 var st={v:3,d:(new Date().getDay()+6)%7,M:null,c:{},o:{d:[1,1,1,1,1,1,1],mer:2,qui:1,sou:1,p:{be:3,fr:2,it:1,as:1}}};
 try{var x=JSON.parse(localStorage.getItem("mc")||"null");if(x&&x.M&&x.M.length==7&&x.M.every(function(k){return !k||R[k]})){st.M=x.M;st.c=x.c||{};st.v=0;if(x.o)st.o=x.o}}catch(e){}
 function save(){try{localStorage.setItem("mc",JSON.stringify({M:st.M,c:st.c,o:st.o}))}catch(e){}push()}
@@ -214,7 +235,7 @@ function nz(t){return t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerC
 function pick(i){var o=document.querySelector(".pp");if(o)o.remove();var d=document.createElement("div");d.className="pp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");var F=st.o.fx||{};
 d.innerHTML='<div class="ppb pk"><h2>Plat pour '+D[i].toLowerCase()+'</h2><input id="pk" type="search" placeholder="Chercher un plat (ex. lapin, curry, quiche)" autocomplete="off"><div class="pl"></div><div class="ppr">'+(F[i]?'<button class="g" data-x="free">Laisser l’appli choisir</button>':'')+'<button class="g" data-x="close">Fermer</button></div></div>';
 document.body.appendChild(d);var L=d.querySelector(".pl"),inp=d.querySelector("#pk");
-function ls(){var t=nz(inp.value).split(/\s+/).filter(Boolean),ks=Object.keys(R).filter(function(k){var x=nz(R[k].n+" "+PN[R[k].p]);return k!="dim"&&t.every(function(w){return x.indexOf(w)>=0})});var h="";
+function ls(){var t=nz(inp.value).split(/\s+/).filter(Boolean),ks=Object.keys(R).filter(function(k){var x=nz(R[k].n+" "+PN[R[k].p]);return k!="dim"&&av(k)&&t.every(function(w){return x.indexOf(w)>=0})});var h="";
 ["be","fr","it","as","es","mx","ma"].forEach(function(p){var l=ks.filter(function(k){return R[k].p==p}).sort(function(a,b){return R[a].n.localeCompare(R[b].n,"fr")});if(!l.length)return;h+='<h3>'+PN[p]+'</h3>'+l.map(function(k){var w=(st.M||[]).indexOf(k);return '<button class="pi'+(st.M&&st.M[i]==k?' on':'')+'" data-k="'+k+'"><span>'+R[k].n+'</span><small>'+R[k].t+' min'+(w>=0&&w!=i?', déjà '+D[w].toLowerCase():'')+'</small></button>'}).join("")});
 L.innerHTML=h||'<p class="mt">Aucun plat ne correspond.</p>'}
 ls();inp.addEventListener("input",ls);
@@ -223,27 +244,34 @@ if(x=="close"||e.target===d){d.remove();return}
 if(x=="free"){delete st.o.fx[i];save();d.remove();view();return}
 if(k){if(!st.M)st.M=[null,null,null,null,null,null,null];var w=st.M.indexOf(k);if(w>=0&&w!=i){st.M[w]=st.M[i];if(st.o.fx)delete st.o.fx[w]}st.M[i]=k;st.o.fx=st.o.fx||{};st.o.fx[i]=k;st.o.d[i]=1;if(i==6&&st.o.dim&&st.o.dim.on)st.o.dim.on=0;save();d.remove();view()}});
 d.addEventListener("click",function(e){if(e.target===d)d.remove()})}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function nn(t){return t.toLowerCase().replace(/\s*\([^)]*\)/g,"").replace(/[’']/g," ").trim().split(/\s+/).map(function(w){return w.length>3?w.replace(/[sx]$/,""):w}).join(" ")}
+function qq(v,u){if(u=="g"&&v>=1000)return q(Math.round(v/100)/10,"kg");if(u=="cl"&&v>=100)return q(Math.round(v)/100,"l");var PL={gousse:1,tranche:1,feuille:1,brin:1,branche:1};return q(Math.round(v*100)/100,u+(PL[u]&&v>1?"s":""))}
+function hs(t){return t.replace(/(\d+(?:[.,]\d+)?)(\s?)(kg|g|cl|dl|ml|l|c\. à s\.|c\. à c\.|cuillères? à (?:soupe|café)|gousses?|tranches?|œufs?|jaunes? d’œufs?|feuilles?)(?=[\s,.;:)]|$)/g,function(all,n,sp,u){var v=parseFloat(n.replace(",",".")),r;if(/^(g|cl|ml)$/.test(u)){r=v/2;r=u=="g"&&r>=20?Math.round(r/5)*5:(r>=2?Math.round(r):Math.round(r*2)/2)}else if(/^(kg|l|dl)$/.test(u))r=Math.round(v/2*100)/100;else r=Math.max(0.5,Math.round(v)/2);if(/^(œufs?|jaunes?)/.test(u)&&r<1)r=1;var uu=u;if(r<=1)uu=u.replace(/^gousses/,"gousse").replace(/^tranches/,"tranche").replace(/^œufs/,"œuf").replace(/^feuilles/,"feuille").replace(/^jaunes d’œufs/,"jaune d’œuf");return q(r)+sp+uu})}
 function PN2(){return PP+(PP>1?" personnes":" personne")}
 function askPP(){var o=document.querySelector(".pp");if(o)o.remove();var d=document.createElement("div");d.className="pp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.innerHTML='<div class="ppb"><h2>Pour combien de personnes ?</h2><p class="mt">Les recettes et la liste de courses s’adaptent. Le dimanche garde son propre réglage.</p><div class="ppr"><button class="'+(PP==1?"b":"g")+'" data-pp="1">1 personne</button><button class="'+(PP==2?"b":"g")+'" data-pp="2">2 personnes</button></div></div>';document.body.appendChild(d);d.addEventListener("click",function(e){var b=e.target.closest("[data-pp]");if(!b)return;e.stopPropagation();PP=+b.dataset.pp;try{localStorage.setItem("mcpp",PP)}catch(x){}d.remove();view()})}
 function view(){
 var y0=window.scrollY||0,h="";
-if(st.v==3){h=setup()}else if(st.v==0){
+if(st.v==3){h=dban()+setup()}else if(st.v==0){
 h=!st.M?'<p class="mt">Choisissez d’abord vos réglages.</p>':st.M.map(function(k,i){if(!k)return '<div class="row" data-i="'+i+'"><div class="day">'+D[i]+'</div><div class="mt">Pas de repas</div><div class="acts"><button class="g" data-a="pick" data-d="'+i+'">Choisir un plat</button></div></div>';var r=R[k];return '<div class="row" data-i="'+i+'"><div class="day">'+D[i]+(r.nw?'<i>nouveauté</i>':'')+((st.o.fx||{})[i]==k?'<i class="fx">choisi</i>':'')+'</div><div><div class="nm">'+r.n+'</div><div class="mt">'+(r.nr?'Environ '+r.t+' min, recette à venir':r.t+' min')+', '+PN[r.p]+'</div></div><div class="acts"><button class="b" data-a="cook" data-d="'+i+'">Cuisiner</button><button class="g" data-a="pick" data-d="'+i+'">Choisir</button><button class="g" data-a="swap" data-d="'+i+'">Au hasard</button></div><span class="hd" data-i="'+i+'" aria-label="Glisser pour changer de jour">⠿</span></div>'}).join("")+'<p class="mt" style="margin-top:12px">Pour changer un plat de jour, faites glisser ⠿ sur un autre jour : les jours restent en place et les deux plats échangent leur place. « Choisir » fixe un plat précis sur un jour : il reste en place quand vous régénérez le menu.</p>';
 }else if(st.v==1){
-var m={};(st.M||[]).forEach(function(k){if(!k)return;R[k].i.forEach(function(a){var key=a[3]+"|"+a[0]+"|"+a[2];m[key]=m[key]||{n:a[0],q:0,u:a[2],r:a[3],k:key};m[key].q+=sc(k,a)})});
+var m={},UN={gousses:"gousse",tranches:"tranche",feuilles:"feuille",brins:"brin",branches:"branche",kg:"g",l:"cl",dl:"cl",ml:"cl"},UF={kg:1000,l:100,dl:10,ml:0.1};
+(st.M||[]).forEach(function(k){if(!k)return;R[k].i.forEach(function(a){var nk=nn(a[0]),u=a[2]||"",v=sc(k,a)*(UF[u]||1);u=UN[u]||u;var o=m[nk]=m[nk]||{n:a[0].replace(/\s*\([^)]*\)/g,""),r:a[3],k:nk,q:{}};o.q[u]=(o.q[u]||0)+v})});
 var mi=(st.M||[]).filter(function(k){return k&&R[k].nr}).map(function(k){return R[k].n});h="<h2>Liste de courses pour "+PN2()+"</h2><p class=\"mt\"><button class=\"g\" data-a=\"pp\">Changer le nombre de personnes</button></p>"+(mi.length?'<p class="mt" style="color:var(--och)">Recette à venir, non incluse dans la liste : '+mi.join(", ")+'.</p>':"");
-Object.keys(RY).forEach(function(r){var l=Object.keys(m).filter(function(k){return m[k].r==r}).map(function(k){return m[k]});if(!l.length)return;
-h+='<h2 style="font-size:17px;color:var(--acc)">'+RY[r]+'</h2>'+l.map(function(o){return '<label class="it"><input type="checkbox" data-k="'+o.k+'"'+(st.c[o.k]?" checked":"")+'><span>'+o.n+', '+q(o.q,o.u)+'</span></label>'}).join("")});
+var X=st.o.ex||[];h+='<h2 style="font-size:17px;color:var(--acc)">Mes articles</h2><div class="ad"><input id="exi" type="text" placeholder="Ajouter un article (ex. lait, café)" autocomplete="off" maxlength="60"><button class="b" data-a="exadd">Ajouter</button></div>'+X.map(function(t,j){var key="x|"+t;return '<div class="it"><label style="display:flex;gap:12px;flex:1;align-items:flex-start"><input type="checkbox" data-k="'+esc(key)+'"'+(st.c[key]?" checked":"")+'><span>'+esc(t)+'</span></label><button class="xd" data-a="exdel" data-j="'+j+'" aria-label="Retirer '+esc(t)+'">✕</button></div>'}).join("");
+Object.keys(RY).forEach(function(r){var l=Object.keys(m).filter(function(k){return m[k].r==r}).map(function(k){return m[k]}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
+h+='<h2 style="font-size:17px;color:var(--acc)">'+RY[r]+'</h2>'+l.map(function(o){return '<label class="it"><input type="checkbox" data-k="'+o.k+'"'+(st.c[o.k]?" checked":"")+'><span>'+o.n+', '+Object.keys(o.q).map(function(u){return qq(o.q[u],u)}).join(" + ")+'</span></label>'}).join("")});
 h+='<p><button class="g" data-a="reset">Tout décocher</button></p>';
 }else{
 var r=st.M&&R[st.M[st.d]];if(!r)r={n:"Pas de repas prévu ce jour",t:0,i:[],s:[]};
 h='<div class="ch">'+D.map(function(n,i){return '<button data-a="cook" data-d="'+i+'" aria-pressed="'+(i==st.d)+'">'+n.slice(0,3)+'.</button>'}).join("")+'</div>';
 h+='<h2>'+r.n+'</h2><p class="mt">'+(r.nr?'Recette à venir, environ '+r.t+' min : ingrédients non inclus dans la liste de courses.':(r.t?r.t+' min, '+(st.M[st.d]=='dim'?'selon le réglage du dimanche':'pour '+PN2()+' <button class="g" data-a="pp" style="padding:4px 12px;min-height:0;font-size:14px">Changer</button>'):'Pas de cuisine ce jour-là.'))+'</p><h2 style="font-size:17px;color:var(--acc)">Ingrédients</h2>';
-var kk=st.M&&st.M[st.d];h+=r.i.map(function(a){return '<div class="it"><span>'+a[0]+', '+q(sc(kk,a),a[2])+'</span></div>'}).join("");if(PP==1&&kk!='dim'&&r.s.length)h+='<p class="nt">Les quantités citées dans le texte des étapes sont prévues pour 2 : prends-en la moitié.</p>';
-h+='<h2 style="font-size:17px;color:var(--acc)">Étapes</h2>'+r.s.map(function(s,i){return '<div class="st"><label class="it" style="border:0;padding:0"><input type="checkbox"><span><b>Étape '+(i+1)+'</b></span></label><p>'+s[0]+'</p>'+(s[1]?'<button class="tm" data-a="tm" data-s="'+s[1]*60+'">Minuteur '+s[1]+' min</button> <button class="g" data-a="rs" hidden>Réinitialiser</button>':'')+'</div>'}).join("");
+var kk=st.M&&st.M[st.d];h+=r.i.map(function(a){return '<div class="it"><span>'+a[0]+', '+q(sc(kk,a),a[2])+'</span></div>'}).join("");var P1=PP==1&&kk!='dim';if(P1&&r.s.length)h+='<p class="nt">Les quantités écrites dans les étapes sont aussi adaptées pour 1 personne. Les temps de cuisson restent ceux de la recette : surveille la cuisson, elle peut être un peu plus courte.</p>';
+h+='<h2 style="font-size:17px;color:var(--acc)">Étapes</h2>'+r.s.map(function(s,i){return '<div class="st"><label class="it" style="border:0;padding:0"><input type="checkbox"><span><b>Étape '+(i+1)+'</b></span></label><p>'+(P1?hs(s[0]):s[0])+'</p>'+(s[1]?'<button class="tm" data-a="tm" data-s="'+s[1]*60+'">Minuteur '+s[1]+' min</button> <button class="g" data-a="rs" hidden>Réinitialiser</button>':'')+'</div>'}).join("");
 if(r.src)h+='<p class="mt" style="margin-top:16px">Source : <a href="'+r.src[1]+'" target="_blank" rel="noopener" style="color:var(--acc)">'+r.src[0]+'</a> (quantités adaptées pour '+PN2()+')</p>';
 h+='<p class="nt">Dans la vraie appli, cette recette s’affichera en notification à l’heure du dîner.</p>';
 }
+if(st.v==0)h=dban()+h;
 document.getElementById("m").innerHTML=h;
 document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.v==st.v)});
 window.scrollTo(0,y0);
@@ -251,7 +279,7 @@ window.scrollTo(0,y0);
 function setup(){var o=st.o,n=o.d.filter(Boolean).length;o.p=o.p||{be:3,fr:2,it:1,as:1};o.tm=o.tm||[999,999,999,999,999,999,999];
 var h='<h2>Quels soirs faut-il cuisiner ?</h2><div class="ch">'+D.map(function(d,i){return '<button data-a="day" data-d="'+i+'" aria-pressed="'+!!o.d[i]+'">'+d.slice(0,3)+'.</button>'}).join("")+'</div><p class="mt">'+n+' dîner'+(n>1?'s':'')+' à planifier.</p>'+DS(o)+'<h2>Combien de temps pour cuisiner ?</h2><p class="mt">Durée maximale par soir, en minutes (60+ : pas de limite).</p>'+TS(o)+'<h2>Combien de fois par semaine ?</h2>';
 [["mer","Produits de la mer",4],["qui","Quiches",2],["sou","Soupes",3]].forEach(function(f){h+='<div class="ct"><span>'+f[1]+'</span><button data-a="step" data-f="'+f[0]+'" data-n="-1" data-x="'+f[2]+'" aria-label="Moins">−</button><b>'+o[f[0]]+'</b><button data-a="step" data-f="'+f[0]+'" data-n="1" data-x="'+f[2]+'" aria-label="Plus">+</button></div>'});
-var P=o.p,tot=P.be+P.fr+P.it+P.as;h+='<h2>Combien de repas par pays ?</h2>';[["be","Belgique"],["fr","France"],["it","Italie"],["as","Asie"]].forEach(function(f){h+='<div class="ct"><span>'+f[1]+'</span><button data-a="stp" data-f="'+f[0]+'" data-n="-1" aria-label="Moins">−</button><b>'+P[f[0]]+'</b><button data-a="stp" data-f="'+f[0]+'" data-n="1" aria-label="Plus">+</button></div>'});h+='<p class="mt"'+(tot!=n?' style="color:var(--och)"':'')+'>Total : '+tot+' repas pour '+n+' dîner'+(n>1?'s':'')+'.</p><p><button class="b" data-a="gen">Générer le menu</button> <button class="g" data-a="rsall">Réinitialiser les réglages</button></p>';return h+syncUI()}
+var P=o.p,tot=P.be+P.fr+P.it+P.as;h+='<h2>Combien de repas par pays ?</h2>';[["be","Belgique"],["fr","France"],["it","Italie"],["as","Asie"]].forEach(function(f){h+='<div class="ct"><span>'+f[1]+'</span><button data-a="stp" data-f="'+f[0]+'" data-n="-1" aria-label="Moins">−</button><b>'+P[f[0]]+'</b><button data-a="stp" data-f="'+f[0]+'" data-n="1" aria-label="Plus">+</button></div>'});h+='<p class="mt"'+(tot!=n?' style="color:var(--och)"':'')+'>Total : '+tot+' repas pour '+n+' dîner'+(n>1?'s':'')+'.</p><p><button class="b" data-a="gen">Générer le menu</button> <button class="g" data-a="rsall">Réinitialiser les réglages</button></p>'+kept();return h+syncUI()}
 function CH(l,a,cur){return '<div class="ch">'+l.map(function(x){return '<button data-a="'+a+'" data-v="'+x[1]+'" aria-pressed="'+(cur==x[1])+'">'+x[0]+'</button>'}).join("")+'</div>'}
 function DS(o){if(!o.d[6])return"";var m=o.dim=o.dim||{on:0,n:4,c:1},h='<h2>Dimanche</h2><p class="mt">Comme d’habitude : poulet rôti, compote maison et croquettes ?</p>'+CH([["Oui, comme d’habitude",1],["Non, autre chose",0]],"dimon",m.on);if(m.on){h+='<p class="mt">Pour combien de personnes ?</p>'+CH([["2",2],["3",3],["4",4]],"dimn",m.n);if(m.n==3)h+='<p class="mt">Combien de poulets ?</p>'+CH([["1",1],["2",2]],"dimc",m.c);var c=dimC(m);h+='<p class="mt">'+c+(c>1?' poulets':' poulet')+' et '+String(0.5*m.n).replace(".",",")+' kg de pommes seront ajoutés à la liste de courses.</p>'}return h}
 function TS(o){return D.map(function(d,i){if(!o.d[i])return"";return '<div class="ct"><span>'+d+'</span><div class="ch" style="padding:0">'+[[20,"20"],[40,"40"],[60,"60"],[999,"60+"]].map(function(x){return '<button data-a="dur" data-d="'+i+'" data-v="'+x[0]+'" aria-pressed="'+(o.tm[i]==x[0])+'" style="width:auto;min-width:46px;font-size:15px;padding:0 8px">'+x[1]+'</button>'}).join("")+'</div></div>'}).join("")}
@@ -259,7 +287,7 @@ function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
 function gen(){var days=[];st.o.d.forEach(function(on,i){if(on)days.push(i)});if(!days.length)return;
 var o=st.o,P=o.p||{be:3,fr:2,it:1,as:1},fx=(o.d[6]&&o.dim&&o.dim.on)?["dim"]:[];o.tm=o.tm||[999,999,999,999,999,999,999];
 if(fx.length)days=days.filter(function(d){return d!=6});var dimOn=fx.length>0,F=o.fx||{},fd=days.filter(function(d){return F[d]&&R[F[d]]&&F[d]!="dim"});days=days.filter(function(d){return fd.indexOf(d)<0});fd.forEach(function(d){fx.push(F[d])});
-var ks=Object.keys(R).filter(function(k){return k!="dim"&&fx.indexOf(k)<0}),N=Math.min(days.length,ks.length),best=[],bs=1e9;
+var ks=Object.keys(R).filter(function(k){return k!="dim"&&av(k)&&fx.indexOf(k)<0}),N=Math.min(days.length,ks.length),best=[],bs=1e9;
 var ds=sh(days).sort(function(a,b){return o.tm[a]-o.tm[b]}),ls=ds.map(function(d){return o.tm[d]});
 for(var t=0;t<4000&&N;t++){var c=sh(ks).slice(0,N).sort(function(a,b){return R[a].t-R[b].t}),c2=c.concat(fx),sc=0;["mer","qui","sou"].forEach(function(g){sc+=Math.abs(c2.filter(function(k){return R[k].g==g}).length-o[g])});["be","fr","it","as"].forEach(function(p){sc+=Math.abs(c2.filter(function(k){return R[k].p==p}).length-P[p])});c.forEach(function(k,i){if(R[k].t>ls[i])sc+=10});if(sc<bs){bs=sc;best=c}if(!sc)break}
 var M=[null,null,null,null,null,null,null];if(dimOn)M[6]="dim";fd.forEach(function(d){M[d]=F[d]});ds.forEach(function(d,i){if(best[i])M[d]=best[i]});st.M=M;st.c={};save();st.v=0;view()}
@@ -285,12 +313,15 @@ var b=e.target.closest("button");if(!b)return;
 if(b.closest("nav")&&b.dataset.v!==undefined){st.v=+b.dataset.v;view();window.scrollTo(0,0);return}
 var a=b.dataset.a;
 if(a=="cook"){st.d=+b.dataset.d;st.v=2;view();window.scrollTo(0,0)}
-else if(a=="swap"){var i=+b.dataset.d,o=st.o,P=o.p||{be:3,fr:2,it:1,as:1},lim=(o.tm||[])[i]||999,cur=st.M[i],ks=Object.keys(R).filter(function(k){return k!="dim"&&k!=cur&&st.M.indexOf(k)<0}),bs=1e9,f=[];
+else if(a=="swap"){var i=+b.dataset.d,o=st.o,P=o.p||{be:3,fr:2,it:1,as:1},lim=(o.tm||[])[i]||999,cur=st.M[i],ks=Object.keys(R).filter(function(k){return k!="dim"&&av(k)&&k!=cur&&st.M.indexOf(k)<0}),bs=1e9,f=[];
 ks.forEach(function(k){var M2=st.M.slice();M2[i]=k;M2=M2.filter(Boolean);var sc=0;["mer","qui","sou"].forEach(function(g){sc+=Math.abs(M2.filter(function(x){return R[x].g==g}).length-(o[g]||0))});["be","fr","it","as"].forEach(function(p){sc+=Math.abs(M2.filter(function(x){return R[x].p==p}).length-(P[p]||0))});if(R[k].t>lim)sc+=10;f.push([k,sc]);if(sc<bs)bs=sc});
 f=f.filter(function(x){return x[1]<=bs+1&&(x[1]<10||bs>=10)}).map(function(x){return x[0]});
 if(f.length){st.M[i]=f[Math.floor(Math.random()*f.length)];if(st.o.fx)delete st.o.fx[i];save()}view()}
 else if(a=="pp"){askPP()}
+else if(a=="exadd"){var ie=document.getElementById("exi"),tv=(ie&&ie.value||"").trim().slice(0,60);if(tv){st.o.ex=st.o.ex||[];if(st.o.ex.indexOf(tv)<0)st.o.ex.push(tv);save()}view();var ie2=document.getElementById("exi");if(ie2&&ie2.focus)ie2.focus()}
+else if(a=="exdel"){var jx=+b.dataset.j,X2=st.o.ex||[],tx=X2[jx];X2.splice(jx,1);if(tx!==undefined)delete st.c["x|"+tx];save();view()}
 else if(a=="pick"){pick(+b.dataset.d)}
+else if(a=="disc"){disc()}
 else if(a=="reset"){st.c={};save();view()}
 else if(a=="day"){var d=+b.dataset.d;st.o.d[d]=st.o.d[d]?0:1;view()}
 else if(a=="step"){var f2=b.dataset.f;st.o[f2]=Math.max(0,Math.min(+b.dataset.x,st.o[f2]+ +b.dataset.n));view()}
@@ -299,13 +330,14 @@ else if(a=="dur"){st.o.tm[+b.dataset.d]=+b.dataset.v;view()}
 else if(a=="dimon"){st.o.dim.on=+b.dataset.v;view()}
 else if(a=="dimn"){st.o.dim.n=+b.dataset.v;view()}
 else if(a=="dimc"){st.o.dim.c=+b.dataset.v;view()}
-else if(a=="rsall"){st.o={d:[1,1,1,1,1,1,1],mer:2,qui:1,sou:1,p:{be:3,fr:2,it:1,as:1},tm:[999,999,999,999,999,999,999],dim:{on:0,n:4,c:1}};save();view()}
+else if(a=="rsall"){var ok0=st.o.ok;st.o={ok:ok0,d:[1,1,1,1,1,1,1],mer:2,qui:1,sou:1,p:{be:3,fr:2,it:1,as:1},tm:[999,999,999,999,999,999,999],dim:{on:0,n:4,c:1}};save();view()}
 else if(a=="join"){join(document.getElementById("fc").value)}
 else if(a=="leave"){leave()}
 else if(a=="tm"){clearInterval(b._iv);var s=+b.dataset.s;b.textContent=fm(s);b.nextElementSibling.hidden=false;b._iv=setInterval(function(){s--;b.textContent=fm(s);if(s<=0){clearInterval(b._iv);b.textContent="Terminé !";try{navigator.vibrate([300,100,300])}catch(e){}}},1000)}
 else if(a=="rs"){var t2=b.previousElementSibling;clearInterval(t2._iv);t2.textContent="Minuteur "+(+t2.dataset.s/60)+" min";b.hidden=true}
 else if(a=="stp"){var k2=b.dataset.f;st.o.p[k2]=Math.max(0,Math.min(7,st.o.p[k2]+ +b.dataset.n));view()}
 });
+document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.id=="exi"){e.preventDefault();var bb=document.querySelector('[data-a="exadd"]');if(bb)bb.click()}});
 document.addEventListener("change",function(e){var k=e.target.dataset.k;if(k){st.c[k]=e.target.checked;save()}});
 view();listen();askPP();
 </script>
