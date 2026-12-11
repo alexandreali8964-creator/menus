@@ -269,7 +269,8 @@ Object.keys(RX).forEach(function(i){var o=R["n"+i];if(!o)return;var x=RX[i];o.t=
 Object.keys(RXR).forEach(function(k){var o=R[k];if(!o)return;var x=RXR[k];o.t=x.t;o.i=x.i;o.s=x.s;o.src=x.src});
 if(window.RQ)for(var k2 in RQ)R[k2]=RQ[k2];
 if(window.RP)for(var k3 in RP){R[k3]=RP[k3];R[k3].pend=1}
-for(var k4 in R)if(k4!="dim"&&(R[k4].p=="ma"||/tajine|tagine|couscous/i.test(R[k4].n)))delete R[k4];
+var ARB=/tajine|tagine|couscous|merguez|harissa|kefta|kefte|kofta|pastilla|harira|chorba|chakchouka|shakshuka|chermoula|maroc|tunisi|alg[ée]ri|liban|houmous|hummus|falafel|chawarma|shawarma|kebab|kébab|taboul|baba.?gan|moutabal|mezze|meze|fattouch|kibbe|zaalouk|méchoui|mechoui|oriental|tfaya|loubia|libyen|égypt|syrien|turc|turque|perse|iranien|irakien|yéménite|arabe/i;
+for(var k4 in R)if(k4!="dim"&&(["ma","dz","tn","lb","me","ar","tr","mo"].indexOf(R[k4].p)>=0||ARB.test(R[k4].n+" "+(R[k4].h||""))))delete R[k4];
 var PK=["be","fr","it","as","mx","es"];
 function av(k){return (st.o.lv||{})[k]!==-1&&(!R[k].pend||(st.o.ok||{})[k]===1)}
 function pr(k){return ((st.o.lv||{})[k]===1)?-0.6:(/^[xy]\d/.test(k)?0:0.5)}
