@@ -16,14 +16,6 @@ gh = {"Authorization": "Bearer " + TOK, "Accept": "application/vnd.github+json",
       "Content-Type": "application/json"}
 sb = {"apikey": KEY, "Authorization": "Bearer " + KEY}
 
-import urllib.error
-try:
-    rows = req(SB + "?select=*&statut=eq.nouveau&order=id.asc&limit=50", sb)
-except urllib.error.HTTPError as e:
-    print("Table signalements pas encore prete :", e.code); raise SystemExit
-if not rows:
-    print("Aucun nouveau signalement"); raise SystemExit
-
 deja = set()
 page = 1
 while True:
@@ -34,13 +26,22 @@ while True:
     if len(lot) < 100: break
     page += 1
 
+import urllib.error
+try:
+    rows = req(SB + f"?select=*&id=gt.{max(deja, default=0)}&order=id.asc&limit=50", sb)
+except urllib.error.HTTPError as e:
+    print("Table signalements pas encore prete :", e.code); raise SystemExit
+if not rows:
+    print("Aucun nouveau signalement"); raise SystemExit
+
+
 for r in rows:
     if r["id"] in deja: continue
-    titre = f"[signalement #{r['id']}] {r.get('appli','?')} : {r.get('plat') or r.get('cle')}"
+    titre = f"[signalement #{r['id']}] {r.get('appli','?')} : {r.get('plat_nom') or r.get('plat_id')}"
     corps = ("Signalement envoye depuis l'appli.\n\n"
-             f"- Appli : {r.get('appli')}\n- Cle du plat : `{r.get('cle')}`\n- Plat : {r.get('plat')}\n"
+             f"- Appli : {r.get('appli')}\n- Id du plat : `{r.get('plat_id')}`\n- Plat : {r.get('plat_nom')}\n"
              f"- Personnes : {r.get('personnes')}\n- Corrige par l'utilisateur : {r.get('corrige_par_user')}\n"
-             f"- Date : {r.get('cree')}\n\n### Message\n\n{r.get('message') or '(vide)'}\n\n"
+             f"- Date : {r.get('created_at')}\n\n### Message\n\n{r.get('message') or '(vide)'}\n\n"
              "### Donnees completes\n\n```json\n" + json.dumps(r, ensure_ascii=False, indent=1) + "\n```\n")
     req(GH + "/issues", gh, {"title": titre[:250], "body": corps, "labels": ["signalement"]}, "POST")
     print("Ticket cree :", titre)
