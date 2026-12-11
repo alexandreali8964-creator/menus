@@ -131,6 +131,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 button,a,label,input,select,textarea,.hd{touch-action:manipulation}
 input,select,textarea{font-size:16px}
 button{-webkit-tap-highlight-color:transparent}
+.it.ih small{color:var(--mut);font-size:13px}.it.ih.on span{opacity:.6}
 </style>
 </head>
 <body>
@@ -339,8 +340,8 @@ var y0=window.scrollY||0,h="";
 if(st.v==4){h=prm()}else if(st.v==3){h=dban()+setup()}else if(st.v==0){
 h=!st.M?'<p class="mt">Choisissez d’abord vos réglages.</p>':st.M.map(function(k,i){if(!k)return '<div class="row" data-i="'+i+'"><div class="day">'+D[i]+'</div><div class="mt">Pas de repas</div><div class="acts"><button class="g" data-a="pick" data-d="'+i+'">Choisir un plat</button></div></div>';var r=R[k];return '<div class="row" data-i="'+i+'"><div class="day">'+D[i]+(r.nw?'<i>nouveauté</i>':'')+((st.o.fx||{})[i]==k?'<i class="fx">choisi</i>':'')+'</div><div><div class="nm">'+r.n+'</div><div class="mt">'+(r.nr?'Environ '+r.t+' min, recette à venir':r.t+' min')+', '+PN[r.p]+'</div></div><div class="acts"><button class="b" data-a="cook" data-d="'+i+'">Cuisiner</button><button class="g" data-a="pick" data-d="'+i+'">Choisir</button><button class="g" data-a="swap" data-d="'+i+'">Au hasard</button></div><span class="hd" data-i="'+i+'" aria-label="Glisser pour changer de jour">⠿</span></div>'}).join("")+'<p class="mt" style="margin-top:12px">Pour changer un plat de jour, faites glisser ⠿ sur un autre jour : les jours restent en place et les deux plats échangent leur place. « Choisir » fixe un plat précis sur un jour : il reste en place quand vous régénérez le menu.</p>';
 }else if(st.v==1){
-var m={};(st.M||[]).forEach(function(k){if(!k)return;R[k].i.forEach(function(a){var key=a[3]+"|"+a[0]+"|"+a[2];m[key]=m[key]||{n:a[0],q:0,u:a[2],r:a[3],k:key};m[key].q+=sc(k,a)})});
-var mi=(st.M||[]).filter(function(k){return k&&R[k].nr}).map(function(k){return R[k].n});h="<h2>Liste de courses pour "+PN2()+"</h2><p class=\"mt\"><button class=\"g\" data-a=\"pp\">Changer le nombre de personnes</button></p>"+(mi.length?'<p class="mt" style="color:var(--och)">Recette à venir, non incluse dans la liste : '+mi.join(", ")+'.</p>':"");
+var nhm=0,m={};(st.M||[]).forEach(function(k){if(!k)return;R[k].i.forEach(function(a){if(HM(k,a)){nhm++;return}var key=a[3]+"|"+a[0]+"|"+a[2];m[key]=m[key]||{n:a[0],q:0,u:a[2],r:a[3],k:key};m[key].q+=sc(k,a)})});
+var mi=(st.M||[]).filter(function(k){return k&&R[k].nr}).map(function(k){return R[k].n});h="<h2>Liste de courses pour "+PN2()+"</h2><p class=\"mt\"><button class=\"g\" data-a=\"pp\">Changer le nombre de personnes</button></p>"+(nhm?'<p class="mt">🏠 '+nhm+' ingrédient'+(nhm>1?'s':'')+' déjà à la maison, non mis sur la liste.</p>':"")+(mi.length?'<p class="mt" style="color:var(--och)">Recette à venir, non incluse dans la liste : '+mi.join(", ")+'.</p>':"");
 Object.keys(RY).forEach(function(r){var l=Object.keys(m).filter(function(k){return m[k].r==r}).map(function(k){return m[k]});if(!l.length)return;
 h+='<h2 style="font-size:17px;color:var(--acc)">'+RY[r]+'</h2>'+l.map(function(o){return '<label class="it"><input type="checkbox" data-k="'+o.k+'"'+(st.c[o.k]?" checked":"")+'><span>'+o.n+', '+q(o.q,o.u)+'</span></label>'}).join("")});
 h+='<p><button class="g" data-a="reset">Tout décocher</button></p>';
@@ -348,7 +349,7 @@ h+='<p><button class="g" data-a="reset">Tout décocher</button></p>';
 var r=st.M&&R[st.M[st.d]];if(!r)r={n:"Pas de repas prévu ce jour",t:0,i:[],s:[]};
 h='<div class="ch days">'+D.map(function(n,i){return '<button data-a="cook" data-d="'+i+'" aria-pressed="'+(i==st.d)+'">'+n.slice(0,3)+'.</button>'}).join("")+'</div>';
 h+='<h2>'+r.n+'</h2><p class="mt">'+(r.nr?'Recette à venir, environ '+r.t+' min : ingrédients non inclus dans la liste de courses.':(r.t?r.t+' min, '+(st.M[st.d]=='dim'?'selon le réglage du dimanche':'pour '+PN2()+' <button class="g" data-a="pp" style="padding:4px 12px;min-height:0;font-size:14px">Changer</button>'):'Pas de cuisine ce jour-là.'))+'</p><h2 style="font-size:17px;color:var(--acc)">Ingrédients</h2>';
-var kk=st.M&&st.M[st.d];h+=r.i.map(function(a){return '<div class="it"><span>'+a[0]+', '+q(sc(kk,a),a[2])+'</span></div>'}).join("");if(PP==1&&kk!='dim'&&r.s.length)h+='<p class="nt">Les quantités citées dans le texte des étapes sont prévues pour 2 : prends-en la moitié.</p>';
+var kk=st.M&&st.M[st.d];if(kk&&r.i.length)h+='<p class="mt" style="font-size:14px;margin:4px 0 6px">Cochez ce que vous avez déjà à la maison : ce ne sera pas mis sur la liste de courses.</p>';h+=r.i.map(function(a){var hk=kk+"|"+a[0],on=kk&&HMo()[hk];if(!kk)return '<div class="it"><span>'+a[0]+', '+q(sc(kk,a),a[2])+'</span></div>';return '<label class="it ih'+(on?' on':'')+'"><input type="checkbox" data-hm="'+encodeURIComponent(hk)+'"'+(on?' checked':'')+' aria-label="Déjà à la maison"><span>'+a[0]+', '+q(sc(kk,a),a[2])+(on?'<small> · déjà à la maison</small>':'')+'</span></label>'}).join("");if(PP==1&&kk!='dim'&&r.s.length)h+='<p class="nt">Les quantités citées dans le texte des étapes sont prévues pour 2 : prends-en la moitié.</p>';
 h+='<h2 style="font-size:17px;color:var(--acc)">Étapes</h2>'+r.s.map(function(s,i){return '<div class="st"><label class="it" style="border:0;padding:0"><input type="checkbox"><span><b>Étape '+(i+1)+'</b></span></label><p>'+s[0]+'</p>'+(s[1]?'<button class="tm" data-a="tm" data-s="'+s[1]*60+'">Minuteur '+s[1]+' min</button> <button class="g" data-a="rs" hidden>Réinitialiser</button>':'')+'</div>'}).join("");
 if(r.src)h+='<p class="mt" style="margin-top:16px">Source : <a href="'+r.src[1]+'" target="_blank" rel="noopener" style="color:var(--acc)">'+r.src[0]+'</a> (quantités adaptées pour '+PN2()+')</p>';
 if(kk&&kk!="dim"){var L=(st.o.lv||{})[kk];h+='<h2 style="font-size:17px;color:var(--acc);margin-top:22px">Alors, ce plat ?</h2><div class="ppr" style="margin-top:6px"><button class="'+(L===1?"b":"g")+'" data-a="lv" data-v="1" aria-pressed="'+(L===1)+'">😍 J’ai adoré</button><button class="'+(L===-1?"b":"g")+'" data-a="lv" data-v="-1" aria-pressed="'+(L===-1)+'">🚫 Plus jamais</button></div><p class="mt" style="font-size:14px">'+(L===1?"Ce plat reviendra plus souvent dans vos menus.":L===-1?"Ce plat ne sera plus proposé. Il reste à sa place cette semaine.":"Un avis aide l’appli à apprendre vos goûts.")+'</p>'}
@@ -379,13 +380,15 @@ function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
 var CPK=PK;
 function cOn(p){var P=st.o.p||{},any=CPK.some(function(x){return P[x]!==0});return !any||CPK.indexOf(p)<0||P[p]!==0}
 function cPen(c){var P=st.o.p||{},L=CPK.filter(function(x){return P[x]!==0}),m=Math.ceil(c.length/Math.max(1,L.length))+1,s=0,n={};c.forEach(function(k){var q=R[k].p;n[q]=(n[q]||0)+1});for(var q in n)if(n[q]>m)s+=n[q]-m;return s}
+function HMo(){return st.o.hm||{}}
+function HM(k,a){return !!HMo()[k+"|"+a[0]]}
 function gen(){var days=[];st.o.d.forEach(function(on,i){if(on)days.push(i)});if(!days.length)return;
 var o=st.o,P=o.p||{be:2,fr:1,it:1,as:1,mx:1,es:1},fx=(o.d[6]&&o.dim&&o.dim.on)?["dim"]:[];o.tm=o.tm||[20,20,20,20,20,20,20];
 if(fx.length)days=days.filter(function(d){return d!=6});var dimOn=fx.length>0,F=o.fx||{},fd=days.filter(function(d){return F[d]&&R[F[d]]&&F[d]!="dim"});days=days.filter(function(d){return fd.indexOf(d)<0});fd.forEach(function(d){fx.push(F[d])});
 var ks=Object.keys(R).filter(function(k){return k!="dim"&&cOn(R[k].p)&&av(k)&&fx.indexOf(k)<0}),N=Math.min(days.length,ks.length),best=[],bs=1e9;
 var ds=sh(days).sort(function(a,b){return o.tm[a]-o.tm[b]}),ls=ds.map(function(d){return o.tm[d]});
 for(var t=0;t<4000&&N;t++){var c=sh(ks).slice(0,N).sort(function(a,b){return R[a].t-R[b].t}),c2=c.concat(fx),sc=0;["mer","qui","sou"].forEach(function(g){sc+=Math.abs(c2.filter(function(k){return R[k].g==g}).length-o[g])});sc+=cPen(c2);c.forEach(function(k,i){if(R[k].t>ls[i])sc+=10;sc+=pr(k)});if(sc<bs){bs=sc;best=c}if(sc<=0)break}
-var M=[null,null,null,null,null,null,null];if(dimOn)M[6]="dim";fd.forEach(function(d){M[d]=F[d]});ds.forEach(function(d,i){if(best[i])M[d]=best[i]});st.M=M;st.c={};save();st.v=0;view()}
+var M=[null,null,null,null,null,null,null];if(dimOn)M[6]="dim";fd.forEach(function(d){M[d]=F[d]});ds.forEach(function(d,i){if(best[i])M[d]=best[i]});st.M=M;st.c={};st.o.hm={};save();st.v=0;view()}
 var sb=null,code="",tm=null,ch=null;
 try{code=(localStorage.getItem("fc2")||"").replace(/[^a-z0-9-]/g,"")}catch(e){}
 try{if(window.supabase&&SB_URL.indexOf("https://")==0)sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
@@ -442,7 +445,7 @@ else if(a=="rs"){var t2=b.previousElementSibling;clearInterval(t2._iv);t2.textCo
 else if(a=="ctog"){var f2=b.dataset.f;st.o.p=st.o.p||{};st.o.p[f2]=st.o.p[f2]===0?1:0;view()}
 else if(a=="stp"){var k2=b.dataset.f;st.o.p[k2]=Math.max(0,Math.min(7,(st.o.p[k2]||0)+ +b.dataset.n));view()}
 });
-document.addEventListener("change",function(e){var k=e.target.dataset.k;if(k){st.c[k]=e.target.checked;save()}});
+document.addEventListener("change",function(e){if(e.target.dataset.hm){var h2=decodeURIComponent(e.target.dataset.hm);st.o.hm=st.o.hm||{};if(e.target.checked)st.o.hm[h2]=1;else delete st.o.hm[h2];save();view();return}var k=e.target.dataset.k;if(k){st.c[k]=e.target.checked;save()}});
 view();listen();
 </script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()});document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false});</script>
