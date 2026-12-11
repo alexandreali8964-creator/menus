@@ -1,0 +1,46 @@
+# Lit les nouveaux signalements Supabase et ouvre un ticket GitHub par signalement.
+import json, os, re, urllib.request
+
+SB = "https://nkepglboqgkcwbxvkztf.supabase.co/rest/v1/signalements"
+KEY = "sb_publishable_bXayxzX_5Bt9jZ0aTcocrQ_KLg5j_aA"  # cle publique, deja dans les applis
+GH = "https://api.github.com/repos/" + os.environ["REPO"]
+TOK = os.environ["GH_TOKEN"]
+
+def req(url, headers, data=None, method=None):
+    r = urllib.request.Request(url, data=json.dumps(data).encode() if data is not None else None,
+                               headers=headers, method=method)
+    with urllib.request.urlopen(r, timeout=30) as f:
+        return json.loads(f.read() or b"null")
+
+gh = {"Authorization": "Bearer " + TOK, "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"}
+sb = {"apikey": KEY, "Authorization": "Bearer " + KEY}
+
+import urllib.error
+try:
+    rows = req(SB + "?select=*&statut=eq.nouveau&order=id.asc&limit=50", sb)
+except urllib.error.HTTPError as e:
+    print("Table signalements pas encore prete :", e.code); raise SystemExit
+if not rows:
+    print("Aucun nouveau signalement"); raise SystemExit
+
+deja = set()
+page = 1
+while True:
+    lot = req(f"{GH}/issues?labels=signalement&state=all&per_page=100&page={page}", gh)
+    for it in lot:
+        m = re.search(r"#(\d+)\]", it["title"])
+        if m: deja.add(int(m.group(1)))
+    if len(lot) < 100: break
+    page += 1
+
+for r in rows:
+    if r["id"] in deja: continue
+    titre = f"[signalement #{r['id']}] {r.get('appli','?')} : {r.get('plat') or r.get('cle')}"
+    corps = ("Signalement envoye depuis l'appli.\n\n"
+             f"- Appli : {r.get('appli')}\n- Cle du plat : `{r.get('cle')}`\n- Plat : {r.get('plat')}\n"
+             f"- Personnes : {r.get('personnes')}\n- Corrige par l'utilisateur : {r.get('corrige_par_user')}\n"
+             f"- Date : {r.get('cree')}\n\n### Message\n\n{r.get('message') or '(vide)'}\n\n"
+             "### Donnees completes\n\n```json\n" + json.dumps(r, ensure_ascii=False, indent=1) + "\n```\n")
+    req(GH + "/issues", gh, {"title": titre[:250], "body": corps, "labels": ["signalement"]}, "POST")
+    print("Ticket cree :", titre)
