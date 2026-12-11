@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Princesse 1.0">
 <title>Princesse 1.0</title>
 <meta name="claude:search" content="Application de menus de la semaine pour deux : propose les dîners selon les jours et les envies, construit la liste de courses par rayon et guide chaque recette pas à pas avec minuteurs. Style chaleureux de brasserie belge, bandeau ardoise et planche en bois. Planificateur de repas, liste de courses, livre de recettes. Inclut des plats rapides à moitié faits maison : gnocchis, tortellinis, wraps et pizzas sur pâte toute prête.">
@@ -124,6 +124,12 @@ nav button.ng{flex-basis:42px;font-size:18px}
 .ch.days button{font-size:13px}
 .w{padding-left:12px;padding-right:12px}
 }
+
+/* Pas de zoom au double toucher */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,label,input,select,textarea,.hd{touch-action:manipulation}
+input,select,textarea{font-size:16px}
+button{-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
@@ -436,5 +442,6 @@ else if(a=="stp"){var k2=b.dataset.f;st.o.p[k2]=Math.max(0,Math.min(7,(st.o.p[k2
 document.addEventListener("change",function(e){var k=e.target.dataset.k;if(k){st.c[k]=e.target.checked;save()}});
 view();listen();
 </script>
+<script>document.addEventListener("gesturestart",function(e){e.preventDefault()});document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false});</script>
 </body>
 </html>
