@@ -1,0 +1,25 @@
+name: Liste de courses Princesse par mail
+on:
+  schedule:
+    # Dimanche 23 h 59 à Bruxelles. GitHub compte en UTC et peut avoir du retard :
+    # le travail démarre vers 23 h 07 et attend 23 h 59 avant d'envoyer.
+    - cron: "7 21 * * 0"   # heure d'été
+    - cron: "7 22 * * 0"   # heure d'hiver
+  workflow_dispatch:       # bouton « Run workflow » = envoi d'essai immédiat
+permissions:
+  contents: read
+concurrency: courses-mail
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/courses_mail.py
+        env:
+          EVT: ${{ github.event_name }}
+          SCHED: ${{ github.event.schedule }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          FOYER: ${{ secrets.PRINCESSE_FOYER }}
