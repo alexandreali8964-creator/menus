@@ -1,0 +1,37 @@
+name: Numéro de version des applis
+# À chaque modification de recette/ ou princesse/, met à jour version.js
+# (affiché en petit en bas de ⚙ Paramètres). Rien à faire à la main.
+on:
+  push:
+    branches: [main]
+    paths: ["recette/**", "princesse/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: version
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Écrire version.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main
+            python3 .github/scripts/version.py
+            git add recette/version.js princesse/version.js
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Numéro de version automatique"
+            git push -q origin HEAD:main && break
+            git reset -q --hard origin/main
+          done
+      - name: Republier le site
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds

@@ -139,6 +139,7 @@ button,a,label,input,select,textarea,.hd{touch-action:manipulation}
 input,select,textarea{font-size:16px}
 button{-webkit-tap-highlight-color:transparent}
 .it.ih small{color:var(--mut);font-size:13px}.it.ih input:checked+span{text-decoration:none}.it.ih.on span{color:var(--mut)}.it.ih.bas{background:var(--tint);border-color:transparent}.it.ih.bas input{accent-color:#9a948c;opacity:.75}.it.ih.bas span{color:var(--mut)}
+.ver{font-size:12px;line-height:1.5;text-align:center;opacity:.65;margin:18px 0 6px}.ver a{color:inherit}
 </style>
 </head>
 <body>
@@ -198,6 +199,7 @@ button{-webkit-tap-highlight-color:transparent}
 <main id="m"></main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script src="version.js"></script>
 <script src="recettes.js"></script>
 <script src="rapides.js"></script>
 <script src="decouvrir.js"></script>
@@ -373,7 +375,25 @@ function prm(){var k=kept(),bn=dban();return '<h2 style="margin-top:14px">Param�
 +prmAff()
 +(DEMO?'':'<div class="pm">'+syncUI()+'</div>')
 +'<div class="pm">'+demoUI()+'</div>'
-+'<div class="pm"><h2>Réglages du menu</h2><p class="mt">Remet les soirs, durées, pays et fréquences par défaut. Vos choix de plats rapides sont gardés.</p><p><button class="g" data-a="rsall">Réinitialiser les réglages</button></p></div>'}
++'<div class="pm"><h2>Réglages du menu</h2><p class="mt">Remet les soirs, durées, pays et fréquences par défaut. Vos choix de plats rapides sont gardés.</p><p><button class="g" data-a="rsall">Réinitialiser les réglages</button></p></div>'
++verUI()}
+/* Numéro de version : version.js est réécrit automatiquement à chaque publication (GitHub Action) */
+var VCHK=null;
+function verTxt(v){return 'Version '+v.n+' · '+v.d}
+function verUI(){var v=(typeof APPV!='undefined')?APPV:null;
+if(!v)return '<p class="ver">Version inconnue</p>';
+setTimeout(verChk,50);
+return '<p class="ver">'+verTxt(v)+'<br><span id="verst">'+verSt()+'</span></p>'}
+function verSt(){if(!VCHK||!VCHK.n)return '';
+if(VCHK.n<=APPV.n)return '✓ C’est la dernière version';
+return 'Une version plus récente existe ('+verTxt(VCHK)+') · <a href="./?v='+VCHK.n+'">Mettre à jour</a>'}
+function verChk(){if(VCHK&&Date.now()-VCHK.t<60000)return;
+VCHK={t:Date.now()};
+var x=new XMLHttpRequest();
+x.open('GET','version.js?t='+Date.now(),true);
+x.onload=function(){var m=/n:(\d+),d:"([^"]*)"/.exec(x.responseText||'');
+if(x.status==200&&m){VCHK.n=+m[1];VCHK.d=m[2];var e=document.getElementById('verst');if(e)e.innerHTML=verSt()}};
+try{x.send()}catch(e){}}
 function setup(){var o=st.o,n=o.d.filter(Boolean).length;o.p=o.p||{be:3,fr:2,it:1,as:1};o.tm=o.tm||[999,999,999,999,999,999,999];
 var h='<h2>Quels soirs faut-il cuisiner ?</h2><div class="ch days">'+D.map(function(d,i){return '<button data-a="day" data-d="'+i+'" aria-pressed="'+!!o.d[i]+'">'+d.slice(0,3)+'.</button>'}).join("")+'</div><p class="mt">'+n+' dîner'+(n>1?'s':'')+' à planifier.</p>'+DS(o)+'<h2>Combien de temps pour cuisiner ?</h2><p class="mt">Durée maximale par soir, en minutes (60+ : pas de limite).</p>'+TS(o)+'<h2>Combien de fois par semaine ?</h2>';
 [["mer","Produits de la mer",4],["qui","Quiches",2],["sou","Soupes",3]].forEach(function(f){h+='<div class="ct"><span>'+f[1]+'</span><button data-a="step" data-f="'+f[0]+'" data-n="-1" data-x="'+f[2]+'" aria-label="Moins">−</button><b>'+o[f[0]]+'</b><button data-a="step" data-f="'+f[0]+'" data-n="1" data-x="'+f[2]+'" aria-label="Plus">+</button></div>'});
