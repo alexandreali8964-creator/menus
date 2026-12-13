@@ -1,7 +1,7 @@
 # Envoie par mail la liste de courses actuelle de Princesse (lue dans Supabase, table foyers, codes "f2-").
 # La liste est calculée par l'appli elle-même (champ data.L), donc identique à l'onglet Courses.
 # Adresse et mot de passe : uniquement dans les secrets GitHub (jamais dans ce dépôt public).
-import json, os, smtplib, ssl, time, urllib.request, urllib.parse, html
+import json, os, re, smtplib, ssl, time, urllib.request, urllib.parse, html
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from zoneinfo import ZoneInfo
@@ -28,23 +28,30 @@ if not essai:
     if attente > 0:
         print(f"Attente de {int(attente)} s jusqu'à 23 h 59 (Bruxelles)"); time.sleep(attente)
 
-foyer = os.environ.get("FOYER", "").strip().lower()
-filtre = ("code=eq." + urllib.parse.quote("f2-" + foyer)) if foyer else "code=like.f2-*"
-url = f"{SB}?select=code,data,updated_at&{filtre}&order=updated_at.desc&limit=1"
-r = urllib.request.Request(url, headers={"apikey": KEY, "Authorization": "Bearer " + KEY})
+# Uniquement le foyer de la femme d'Alex (secret PRINCESSE_FOYER) : d'autres foyers utilisent
+# aussi Princesse (ex. la voisine), leur liste ne doit jamais partir sur ce mail.
+foyer = re.sub(r"[^a-z0-9-]", "", os.environ.get("FOYER", "").strip().lower())
+if foyer.startswith("f2-"): foyer = foyer[3:]
 rows = []
-try:
-    with urllib.request.urlopen(r, timeout=30) as f:
-        rows = json.loads(f.read() or b"[]")
-except Exception as e:
-    print("Lecture Supabase impossible :", e)
+if foyer:
+    url = f"{SB}?select=code,data,updated_at&code=eq." + urllib.parse.quote("f2-" + foyer) + "&limit=1"
+    r = urllib.request.Request(url, headers={"apikey": KEY, "Authorization": "Bearer " + KEY})
+    try:
+        with urllib.request.urlopen(r, timeout=30) as f:
+            rows = json.loads(f.read() or b"[]")
+    except Exception as e:
+        print("Lecture Supabase impossible :", e)
 
 L = (rows[0].get("data") or {}).get("L") if rows else None
 jour = datetime.now(BXL)
 titre = f"🛒 Liste de courses Princesse – {jour.day:02d}/{jour.month:02d}" + (" (essai)" if essai else "")
 
 txt, htm = [], []
-if not L:
+if not foyer:
+    msg = ("Le code foyer de Princesse n'est pas encore réglé (secret PRINCESSE_FOYER sur GitHub) : "
+           "aucune liste n'est envoyée tant qu'il manque.")
+    txt.append(msg); htm.append(f"<p>{html.escape(msg)}</p>")
+elif not L:
     msg = ("La liste de courses n'a pas encore été envoyée par l'appli. "
            "Ouvrez Princesse sur le téléphone (avec la synchronisation activée dans Réglages) : "
            "la liste sera disponible au prochain envoi.")
