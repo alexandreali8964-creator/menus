@@ -40,8 +40,9 @@ for r in rows:
     if r.get("plat_id") == "demande":
         titre = f"[signalement #{r['id']}] {r.get('appli','?')} : {r.get('plat_nom') or 'Demande de plats'}"
         corps = ("Demande de nouveaux plats envoyee depuis l'appli.\n\n"
-                 "A faire : trouver de vraies recettes sourcees (aucun plat du Maghreb), les ajouter a valider "
-                 "dans « Nouveaux plats a decouvrir » (decouvrir.js), jamais directement dans les menus.\n\n"
+                 "A faire : trouver de vraies recettes sourcees (aucun plat du Maghreb, du Moyen-Orient ni turc), les ajouter a valider "
+                 "dans « Nouveaux plats a decouvrir » : princesse/decouvrir.js (RP, cles y…) si Appli = princesse, "
+                 "recette/decouvrir.js (RN, cles z…) si Appli = recette ; jamais directement dans les menus.\n\n"
                  f"- Appli : {r.get('appli')}\n- Personnes : {r.get('personnes')}\n- Date : {r.get('created_at')}\n\n"
                  f"### Message\n\n{r.get('message') or '(vide)'}\n\n"
                  "### Donnees completes\n\n```json\n" + json.dumps(r, ensure_ascii=False, indent=1) + "\n```\n")

@@ -196,6 +196,7 @@ button{-webkit-tap-highlight-color:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script src="recettes.js"></script>
 <script src="rapides.js"></script>
+<script src="decouvrir.js"></script>
 <script>
 var SB_URL="https://nkepglboqgkcwbxvkztf.supabase.co",SB_KEY="sb_publishable_bXayxzX_5Bt9jZ0aTcocrQ_KLg5j_aA";
 var PN={be:"Belgique",fr:"France",it:"Italie",as:"Asie",es:"Espagne",mx:"Mexique",ma:"Maroc"};
@@ -271,20 +272,21 @@ if(window.RXRE)for(var k1 in RXRE)RXR[k1]=RXRE[k1];
 Object.keys(RX).forEach(function(i){var o=R["n"+i];if(!o)return;var x=RX[i];o.t=x.t;o.i=x.i;o.s=x.s;o.src=x.src;delete o.nr});
 Object.keys(RXR).forEach(function(k){var o=R[k];if(!o)return;var x=RXR[k];o.t=x.t;o.i=x.i;o.s=x.s;o.src=x.src});
 if(window.RQ)for(var k3 in RQ){R[k3]=RQ[k3];R[k3].pend=1}
+if(window.RN)for(var k5 in RN){R[k5]=RN[k5];R[k5].pend=1}
 var ARB=/tajine|tagine|couscous|merguez|harissa|kefta|kefte|kofta|pastilla|harira|chorba|chakchouka|shakshuka|chermoula|maroc|tunisi|alg[ée]ri|liban|houmous|hummus|falafel|chawarma|shawarma|kebab|kébab|taboul|baba.?gan|moutabal|mezze|meze|fattouch|kibbe|zaalouk|méchoui|mechoui|oriental|tfaya|loubia|libyen|égypt|syrien|turc|turque|perse|iranien|irakien|yéménite|arabe|d[öo]ner|lahmacun|(?:^|[^a-zà-ÿ])pide|k[öo]fte|b[öo]rek|kumpir|iskender|g[öo]zleme|menemen|imam bayildi|dolma|sarma/i;
 var ARBX=[];for(var k4 in R)if(k4!="dim"&&(["ma","dz","tn","lb","me","ar","tr","mo"].indexOf(R[k4].p)>=0||ARB.test(R[k4].n+" "+(R[k4].h||"")))){ARBX.push(R[k4].n);delete R[k4]}
 function av(k){return !R[k].pend||(st.o.ok||{})[k]===1}
 function rest(){var O=st.o.ok||{};return Object.keys(R).filter(function(k){return R[k].pend&&O[k]===undefined})}
 function disc(){var o=document.querySelector(".pp");if(o)o.remove();var O=st.o.ok||{},first=!Object.keys(R).some(function(k){return R[k].pend&&O[k]!==undefined});var d=document.createElement("div");d.className="pp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
-var h='<div class="ppb qk"><h2>⚡ Plats rapides à découvrir</h2><p class="mt" style="margin:0">Cochez ceux qui vous tentent : ils pourront sortir dans vos menus. Les autres restent de côté.</p><div class="ql">';
-["be","fr","it","as"].forEach(function(p){var l=Object.keys(R).filter(function(k){return R[k].pend&&R[k].p==p}).sort(function(a,b){return R[a].t-R[b].t});if(!l.length)return;h+='<h3>'+PN[p]+'</h3>'+l.map(function(k){var r=R[k],on=first?false:O[k]===1;return '<label class="qi"><input type="checkbox" data-q="'+k+'"'+(on?' checked':'')+'><span class="em">'+(r.e||"🍽️")+'</span><span><b>'+r.n+'<span class="qt">'+r.t+' min</span></b><small>'+r.h+'</small><small>Recette : <a href="'+r.src[1]+'" target="_blank" rel="noopener">'+r.src[0]+'</a></small></span></label>'}).join("")});
+var h='<div class="ppb qk"><h2>🍽️ Nouveaux plats à découvrir</h2><p class="mt" style="margin:0">Cochez ceux qui vous tentent : ils pourront sortir dans vos menus. Les autres restent de côté.</p><div class="ql">';
+Object.keys(PN).forEach(function(p){var l=Object.keys(R).filter(function(k){return R[k].pend&&R[k].p==p}).sort(function(a,b){return R[a].t-R[b].t});if(!l.length)return;h+='<h3>'+PN[p]+'</h3>'+l.map(function(k){var r=R[k],on=first?false:O[k]===1;return '<label class="qi"><input type="checkbox" data-q="'+k+'"'+(on?' checked':'')+'><span class="em">'+(r.e||"🍽️")+'</span><span><b>'+r.n+'<span class="qt">'+r.t+' min</span></b><small>'+r.h+'</small><small>Recette : <a href="'+r.src[1]+'" target="_blank" rel="noopener">'+r.src[0]+'</a></small></span></label>'}).join("")});
 h+='</div><p class="mt qc" style="margin:10px 0 0"></p><div class="ppr" style="margin-top:8px"><button class="g" data-x="close">Plus tard</button><button class="b" data-x="ok">Valider</button></div></div>';d.innerHTML=h;document.body.appendChild(d);
 function cnt(){var n=d.querySelectorAll("input[data-q]:checked").length;d.querySelector(".qc").textContent=n?n+' plat'+(n>1?'s':'')+' coché'+(n>1?'s':''):'Aucun plat coché pour l’instant.'}cnt();
 d.addEventListener("change",function(e){if(e.target.dataset.q){e.stopPropagation();cnt()}});
 d.addEventListener("click",function(e){if(e.target===d){d.remove();return}var b=e.target.closest("button");if(!b)return;e.stopPropagation();var x=b.dataset.x;if(x=="close"){d.remove();view();return}
-if(x=="ok"){st.o.ok=st.o.ok||{};var g=0;d.querySelectorAll("input[data-q]").forEach(function(c){st.o.ok[c.dataset.q]=c.checked?1:0;if(c.checked)g++});save();d.querySelector(".ppb").innerHTML='<div style="text-align:center"><div style="font-size:60px">'+(g?'🎉':'👌')+'</div><h2>'+(g?g+' plat'+(g>1?'s':'')+' ajouté'+(g>1?'s':'')+' !':'Aucun plat ajouté')+'</h2><p class="mt">'+(g?'Ils peuvent maintenant sortir dans vos menus et dans « Choisir ». Pensez à mettre 20 min sur vos soirs pressés dans les réglages.':'Vous pourrez revoir vos choix dans les réglages.')+'</p><div class="ppr"><button class="b" data-x="close">Super</button></div></div>';return}});}
-function dban(){var n=rest().length;return n?'<div class="dban"><span>⚡ <b>'+n+' plat'+(n>1?'s':'')+' rapide'+(n>1?'s':'')+'</b> à découvrir</span><button class="b" data-a="disc">Découvrir</button></div>':''}
-function kept(){var O=st.o.ok||{},n=Object.keys(O).filter(function(k){return O[k]===1&&R[k]}).length,m=Object.keys(O).filter(function(k){return O[k]===0&&R[k]}).length;return (n||m)?'<p class="mt">Plats rapides : '+n+' ajouté'+(n>1?'s':'')+', '+m+' laissé'+(m>1?'s':'')+' de côté. <button class="g" data-a="disc">Revoir mes choix</button></p>':''}
+if(x=="ok"){st.o.ok=st.o.ok||{};var g=0;d.querySelectorAll("input[data-q]").forEach(function(c){st.o.ok[c.dataset.q]=c.checked?1:0;if(c.checked)g++});save();d.querySelector(".ppb").innerHTML='<div style="text-align:center"><div style="font-size:60px">'+(g?'🎉':'👌')+'</div><h2>'+(g?g+' plat'+(g>1?'s':'')+' ajouté'+(g>1?'s':'')+' !':'Aucun plat ajouté')+'</h2><p class="mt">'+(g?'Ils peuvent maintenant sortir dans vos menus et dans « Choisir ». ':'Vous pourrez revoir vos choix dans les réglages.')+'</p><div class="ppr"><button class="b" data-x="close">Super</button></div></div>';return}});}
+function dban(){var n=rest().length;return n?'<div class="dban"><span>🍽️ <b>'+n+' nouveau'+(n>1?'x':'')+' plat'+(n>1?'s':'')+'</b> à découvrir</span><button class="b" data-a="disc">Découvrir</button></div>':''}
+function kept(){var O=st.o.ok||{},n=Object.keys(O).filter(function(k){return O[k]===1&&R[k]}).length,m=Object.keys(O).filter(function(k){return O[k]===0&&R[k]}).length;return (n||m)?'<p class="mt">Nouveaux plats : '+n+' ajouté'+(n>1?'s':'')+', '+m+' laissé'+(m>1?'s':'')+' de côté. <button class="g" data-a="disc">Revoir mes choix</button></p>':''}
 
 var DEMO=0;try{DEMO=localStorage.getItem("mcmode")=="demo"?1:0}catch(e){}
 function SK(){return DEMO?"mcd":"mc"}
@@ -353,7 +355,7 @@ window.scrollTo(0,y0);
 }
 function prm(){var k=kept(),bn=dban();return '<h2 style="margin-top:14px">Paramètres</h2>'
 +'<div class="pm"><h2>Nombre de personnes</h2><p class="mt">Recettes et courses prévues pour <b>'+PN2()+'</b>. L’appli vous le redemande à chaque ouverture.</p><p><button class="g" data-a="pp">Changer</button></p></div>'
-+'<div class="pm"><h2>Plats rapides</h2>'+(k||(bn?'':'<p class="mt">Pas encore de choix.</p>'))+bn+'</div>'
++'<div class="pm"><h2>Nouveaux plats à découvrir</h2>'+(k||(bn?'':'<p class="mt">Pas encore de choix.</p>'))+bn+'</div>'
 +prmAff()
 +(DEMO?'':'<div class="pm">'+syncUI()+'</div>')
 +'<div class="pm">'+demoUI()+'</div>'
@@ -439,6 +441,7 @@ document.addEventListener("change",function(e){if(e.target.dataset.hm){var h2=de
 view();listen();askPP();
 </script>
 <script src="corriger.js"></script>
+<script src="demander.js"></script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()});document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false});</script>
 </body>
 </html>
