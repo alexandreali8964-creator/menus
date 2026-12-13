@@ -197,6 +197,7 @@ button{-webkit-tap-highlight-color:transparent}
 <script src="recettes.js"></script>
 <script src="rapides.js"></script>
 <script src="decouvrir.js"></script>
+<script src="foyers.js"></script>
 <script>
 var SB_URL="https://nkepglboqgkcwbxvkztf.supabase.co",SB_KEY="sb_publishable_bXayxzX_5Bt9jZ0aTcocrQ_KLg5j_aA";
 var PN={be:"Belgique",fr:"France",it:"Italie",as:"Asie",es:"Espagne",mx:"Mexique",ma:"Maroc"};
@@ -273,6 +274,9 @@ Object.keys(RX).forEach(function(i){var o=R["n"+i];if(!o)return;var x=RX[i];o.t=
 Object.keys(RXR).forEach(function(k){var o=R[k];if(!o)return;var x=RXR[k];o.t=x.t;o.i=x.i;o.s=x.s;o.src=x.src});
 if(window.RQ)for(var k2 in RQ)R[k2]=RQ[k2];
 if(window.RP)for(var k3 in RP){R[k3]=RP[k3];R[k3].pend=1}
+function FH(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return "h"+h.toString(16)}
+var FC0="";try{FC0=(localStorage.getItem("fc2")||"").replace(/[^a-z0-9-]/g,"")}catch(e){}
+if(window.RF&&RF[FH(FC0)]){var F0=RF[FH(FC0)];for(var k5 in F0){if(R[k5]&&!R[k5].pend&&!F0[k5].n){for(var f5 in F0[k5])R[k5][f5]=F0[k5][f5];delete R[k5].nr}else if(!R[k5]){R[k5]=F0[k5];R[k5].pend=1}else{for(var f6 in F0[k5])R[k5][f6]=F0[k5][f6]}}}
 var ARB=/tajine|tagine|couscous|merguez|harissa|kefta|kefte|kofta|pastilla|harira|chorba|chakchouka|shakshuka|chermoula|maroc|tunisi|alg[ée]ri|liban|houmous|hummus|falafel|chawarma|shawarma|kebab|kébab|taboul|baba.?gan|moutabal|mezze|meze|fattouch|kibbe|zaalouk|méchoui|mechoui|oriental|tfaya|loubia|libyen|égypt|syrien|turc|turque|perse|iranien|irakien|yéménite|arabe|d[öo]ner|lahmacun|(?:^|[^a-zà-ÿ])pide|k[öo]fte|b[öo]rek|kumpir|iskender|g[öo]zleme|menemen|imam bayildi|dolma|sarma/i;
 for(var k4 in R)if(k4!="dim"&&(["ma","dz","tn","lb","me","ar","tr","mo"].indexOf(R[k4].p)>=0||ARB.test(R[k4].n+" "+(R[k4].h||""))))delete R[k4];
 var PK=["be","fr","it","as","mx","es"];
@@ -415,9 +419,9 @@ function snap(){return {M:st.M,c:st.c,o:st.o,L:LMAIL()}}
 function push(){if(!sb||!code)return;clearTimeout(tm);tm=setTimeout(function(){sb.from("foyers").upsert({code:"f2-"+code,data:snap(),updated_at:new Date().toISOString()}).then(function(){})},400)}
 function apply(d){if(!d||!d.M||d.M.length!=7||!(d.M=d.M.map(function(k){return k&&R[k]?k:null})))return;if(DEMO){try{localStorage.setItem("mc2",JSON.stringify({M:d.M,c:d.c||{},o:d.o||{}}))}catch(e){}return}var first=!st.M;st.M=d.M;st.c=d.c||{};if(d.o){st.o=d.o;if(!st.o.m2){st.o.m2=1;st.o.tm=[20,20,20,20,20,20,20];st.o.p=st.o.p||{};if(st.o.p.mx===undefined)st.o.p.mx=1;if(st.o.p.es===undefined)st.o.p.es=1;push()}}try{localStorage.setItem("mc2",JSON.stringify(snap()))}catch(e){}if(first)st.v=0;if(st.v!=2)view();if(!d.L)push()}
 function listen(){if(!sb||!code)return;if(ch)sb.removeChannel(ch);sb.from("foyers").select("data").eq("code","f2-"+code).maybeSingle().then(function(r){if(r.data&&r.data.data)apply(r.data.data);else if(st.M)push()});ch=sb.channel("f2-"+code).on("postgres_changes",{event:"*",schema:"public",table:"foyers",filter:"code=eq.f2-"+code},function(p){if(p.new&&p.new.data)apply(p.new.data)}).subscribe()}
-function join(v){v=(v||"").trim().toLowerCase().replace(/[^a-z0-9-]/g,"");if(v.length<6||!sb)return;code=v;try{localStorage.setItem("fc2",code)}catch(e){}listen();view()}
-function leave(){if(ch&&sb)sb.removeChannel(ch);ch=null;code="";try{localStorage.removeItem("fc2")}catch(e){}view()}
-function syncUI(){var h='<h2>Synchronisation</h2>';if(!sb)return h+'<p class="mt">Synchronisation non configurée.</p>';if(code)return h+'<p class="mt">Connecté au foyer <b>'+code+'</b>. Les changements apparaissent sur vos deux téléphones.</p><p><button class="g" data-a="leave">Se déconnecter</button></p>';return h+'<p class="mt">Entrez le même code sur les deux téléphones (6 caractères minimum : lettres, chiffres, tirets).</p><div class="ct"><input id="fc" placeholder="ex. gaume-menus-4k7x" style="flex:1;padding:9px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--ink);font:inherit"><button data-a="join" style="width:auto;padding:0 14px;background:var(--acc);color:var(--on);border:0">Rejoindre</button></div>'}
+function join(v){v=(v||"").trim().toLowerCase().replace(/[^a-z0-9-]/g,"");if(v.length<6||!sb||v==code)return;var old=code;function go(){try{localStorage.setItem("fc2",v);if(old)localStorage.removeItem("mc2")}catch(e){}location.reload()}clearTimeout(tm);if(old&&st.M){var dn=0,g1=function(){if(!dn){dn=1;go()}};sb.from("foyers").upsert({code:"f2-"+old,data:snap(),updated_at:new Date().toISOString()}).then(g1,g1);setTimeout(g1,4000)}else go()}
+function leave(){if(ch&&sb)sb.removeChannel(ch);ch=null;code="";clearTimeout(tm);try{localStorage.removeItem("fc2")}catch(e){}location.reload()}
+function syncUI(){var h='<h2>Synchronisation</h2>';if(!sb)return h+'<p class="mt">Synchronisation non configurée.</p>';if(code)return h+'<p class="mt">Connecté au foyer <b>'+code+'</b>. Les changements apparaissent sur vos deux téléphones. Les plats demandés et les recettes corrigées sont propres à ce foyer.</p><p><button class="g" data-a="leave">Se déconnecter</button></p>';return h+'<p class="mt">Entrez le même code sur les deux téléphones (6 caractères minimum : lettres, chiffres, tirets). Un nouveau code crée un nouveau foyer, avec ses propres plats demandés et ses propres corrections.</p><div class="ct"><input id="fc" placeholder="ex. gaume-menus-4k7x" style="flex:1;padding:9px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--ink);font:inherit"><button data-a="join" style="width:auto;padding:0 14px;background:var(--acc);color:var(--on);border:0">Rejoindre</button></div>'}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)listen()});
 function fm(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 var DR=null;

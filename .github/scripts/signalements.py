@@ -35,16 +35,27 @@ if not rows:
     print("Aucun nouveau signalement"); raise SystemExit
 
 
+def fh(c):
+    # meme calcul que FH() dans princesse/index.html (FNV-1a 32 bits)
+    h = 2166136261
+    for ch in (c or ""):
+        h ^= ord(ch); h = (h * 16777619) & 0xffffffff
+    return "h%x" % h
+
 for r in rows:
     if r["id"] in deja: continue
+    cle = fh(r.get("foyer"))
+    r["foyer"] = "(masque, cle " + cle + ")"  # le vrai code ne doit pas apparaitre dans le depot public
+    FOY = (f"- Cle foyer : `{cle}`\n"
+           "Princesse : tout plat demande ou toute correction va dans princesse/foyers.js, RF['" + cle + "'] (ce foyer seulement), "
+           "jamais dans recettes.js / rapides.js / decouvrir.js.\n")
     if r.get("plat_id") == "demande":
         titre = f"[signalement #{r['id']}] {r.get('appli','?')} : {r.get('plat_nom') or 'Demande de plats'}"
         corps = ("Demande de nouveaux plats envoyee depuis l'appli.\n\n"
                  "A faire : trouver de vraies recettes sourcees (aucun plat du Maghreb, du Moyen-Orient ni turc), les ajouter a valider "
-                 "dans « Nouveaux plats a decouvrir » : princesse/decouvrir.js (RP, cles y…) si Appli = princesse, "
-                 "recette/decouvrir.js (RN, cles z…) si Appli = recette, "
-                 "cuisine/decouvrir.js (RP, cles y…) si Appli = cuisine (appli de la voisine, a ne modifier que dans cuisine/) ; jamais directement dans les menus.\n\n"
-                 f"- Appli : {r.get('appli')}\n- Personnes : {r.get('personnes')}\n- Date : {r.get('created_at')}\n\n"
+                 "dans « Nouveaux plats a decouvrir » : princesse/foyers.js (RF[cle foyer], cles y… numerotation commune) si Appli = princesse, "
+                 "recette/decouvrir.js (RN, cles z…) si Appli = recette ; jamais directement dans les menus.\n\n"
+                 f"- Appli : {r.get('appli')}\n- Personnes : {r.get('personnes')}\n- Date : {r.get('created_at')}\n" + (FOY if r.get('appli') == 'princesse' else '') + "\n"
                  f"### Message\n\n{r.get('message') or '(vide)'}\n\n"
                  "### Donnees completes\n\n```json\n" + json.dumps(r, ensure_ascii=False, indent=1) + "\n```\n")
         req(GH + "/issues", gh, {"title": titre[:250], "body": corps, "labels": ["signalement", "demande"]}, "POST")
@@ -52,11 +63,9 @@ for r in rows:
         continue
     titre = f"[signalement #{r['id']}] {r.get('appli','?')} : {r.get('plat_nom') or r.get('plat_id')}"
     corps = ("Signalement envoye depuis l'appli.\n\n"
-             + ("Appli = cuisine (voisine) : corriger UNIQUEMENT les fichiers du dossier cuisine/.\n\n" if r.get("appli") == "cuisine" else "")
-             + 
              f"- Appli : {r.get('appli')}\n- Id du plat : `{r.get('plat_id')}`\n- Plat : {r.get('plat_nom')}\n"
              f"- Personnes : {r.get('personnes')}\n- Corrige par l'utilisateur : {r.get('corrige_par_user')}\n"
-             f"- Date : {r.get('created_at')}\n\n### Message\n\n{r.get('message') or '(vide)'}\n\n"
+             f"- Date : {r.get('created_at')}\n" + (FOY if r.get('appli') == 'princesse' else '') + f"\n### Message\n\n{r.get('message') or '(vide)'}\n\n"
              "### Donnees completes\n\n```json\n" + json.dumps(r, ensure_ascii=False, indent=1) + "\n```\n")
     req(GH + "/issues", gh, {"title": titre[:250], "body": corps, "labels": ["signalement"]}, "POST")
     print("Ticket cree :", titre)
