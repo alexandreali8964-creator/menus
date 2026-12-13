@@ -26,3 +26,4 @@ for t in ["signalements?select=id&limit=1"]:
     try:
         urllib.request.urlopen(urllib.request.Request(SB0 + t, headers={"apikey": KEY}), timeout=30); print("OK", t)
     except Exception as e: print("ERREUR", t, e)
+# relance 2026-12-13T19:53:47Z
