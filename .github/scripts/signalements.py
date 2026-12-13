@@ -42,7 +42,8 @@ for r in rows:
         corps = ("Demande de nouveaux plats envoyee depuis l'appli.\n\n"
                  "A faire : trouver de vraies recettes sourcees (aucun plat du Maghreb, du Moyen-Orient ni turc), les ajouter a valider "
                  "dans « Nouveaux plats a decouvrir » : princesse/decouvrir.js (RP, cles y…) si Appli = princesse, "
-                 "recette/decouvrir.js (RN, cles z…) si Appli = recette ; jamais directement dans les menus.\n\n"
+                 "recette/decouvrir.js (RN, cles z…) si Appli = recette, "
+                 "cuisine/decouvrir.js (RP, cles y…) si Appli = cuisine (appli de la voisine, a ne modifier que dans cuisine/) ; jamais directement dans les menus.\n\n"
                  f"- Appli : {r.get('appli')}\n- Personnes : {r.get('personnes')}\n- Date : {r.get('created_at')}\n\n"
                  f"### Message\n\n{r.get('message') or '(vide)'}\n\n"
                  "### Donnees completes\n\n```json\n" + json.dumps(r, ensure_ascii=False, indent=1) + "\n```\n")
@@ -51,6 +52,8 @@ for r in rows:
         continue
     titre = f"[signalement #{r['id']}] {r.get('appli','?')} : {r.get('plat_nom') or r.get('plat_id')}"
     corps = ("Signalement envoye depuis l'appli.\n\n"
+             + ("Appli = cuisine (voisine) : corriger UNIQUEMENT les fichiers du dossier cuisine/.\n\n" if r.get("appli") == "cuisine" else "")
+             + 
              f"- Appli : {r.get('appli')}\n- Id du plat : `{r.get('plat_id')}`\n- Plat : {r.get('plat_nom')}\n"
              f"- Personnes : {r.get('personnes')}\n- Corrige par l'utilisateur : {r.get('corrige_par_user')}\n"
              f"- Date : {r.get('created_at')}\n\n### Message\n\n{r.get('message') or '(vide)'}\n\n"
