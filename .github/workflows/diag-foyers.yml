@@ -1,0 +1,13 @@
+name: Diagnostic foyers
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/diag-foyers.yml", ".github/scripts/diag_foyers.py"]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/diag_foyers.py
