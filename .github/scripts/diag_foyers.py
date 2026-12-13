@@ -7,7 +7,7 @@ def fh(c):
     for ch in c:
         h ^= ord(ch); h = (h * 16777619) & 0xffffffff
     return "h%x" % h
-r = urllib.request.Request(SB, headers={"apikey": KEY, "Authorization": "Bearer " + KEY})
+r = urllib.request.Request(SB, headers={"apikey": KEY})
 rows = json.loads(urllib.request.urlopen(r, timeout=30).read())
 for x in rows:
     c = x["code"]; d = x.get("data") or {}
