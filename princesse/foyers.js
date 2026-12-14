@@ -4,6 +4,9 @@
 // Dans RF[clé] :
 //   - clé de plat NOUVELLE (y…, numérotation commune avec decouvrir.js) = plat demandé par ce foyer, à valider dans « Nouveaux plats à découvrir » (même format que decouvrir.js) ;
 //   - clé de plat EXISTANTE = correction de recette pour ce foyer seulement (mettre seulement les champs changés : t, i, s, src…).
+// Foyers qui gardent tous les plats de base sans les choisir : foyer de la femme d'Alex + appareils sans code.
+// Tout AUTRE foyer (ex. la voisine) doit choisir chaque plat dans « Nouveaux plats à découvrir » (❤️ Je garde).
+var RF_TOUS=["h24ad5c8a","h811c9dc5"];
 var RF={
 // Foyer de la femme d'Alex : demandes #3 et #4 du 12/12 (déplacées de decouvrir.js le 13/12)
 h24ad5c8a:{

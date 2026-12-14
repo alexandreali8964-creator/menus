@@ -279,6 +279,7 @@ if(window.RP)for(var k3 in RP){R[k3]=RP[k3];R[k3].pend=1}
 function FH(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return "h"+h.toString(16)}
 var FC0="";try{FC0=(localStorage.getItem("fc2")||"").replace(/[^a-z0-9-]/g,"")}catch(e){}
 if(window.RF&&RF[FH(FC0)]){var F0=RF[FH(FC0)];for(var k5 in F0){if(R[k5]&&!R[k5].pend&&!F0[k5].n){for(var f5 in F0[k5])R[k5][f5]=F0[k5][f5];delete R[k5].nr}else if(!R[k5]){R[k5]=F0[k5];R[k5].pend=1}else{for(var f6 in F0[k5])R[k5][f6]=F0[k5][f6]}}}
+if(FC0&&(window.RF_TOUS||[]).indexOf(FH(FC0))<0)for(var k7 in R)if(k7!="dim")R[k7].pend=1;
 var ARB=/tajine|tagine|couscous|merguez|harissa|kefta|kefte|kofta|pastilla|harira|chorba|chakchouka|shakshuka|chermoula|maroc|tunisi|alg[ée]ri|liban|houmous|hummus|falafel|chawarma|shawarma|kebab|kébab|taboul|baba.?gan|moutabal|mezze|meze|fattouch|kibbe|zaalouk|méchoui|mechoui|oriental|tfaya|loubia|libyen|égypt|syrien|turc|turque|perse|iranien|irakien|yéménite|arabe|d[öo]ner|lahmacun|(?:^|[^a-zà-ÿ])pide|k[öo]fte|b[öo]rek|kumpir|iskender|g[öo]zleme|menemen|imam bayildi|dolma|sarma/i;
 for(var k4 in R)if(k4!="dim"&&(["ma","dz","tn","lb","me","ar","tr","mo"].indexOf(R[k4].p)>=0||ARB.test(R[k4].n+" "+(R[k4].h||""))))delete R[k4];
 var PK=["be","fr","it","as","mx","es"];
@@ -428,6 +429,7 @@ function gen(){var days=[];st.o.d.forEach(function(on,i){if(on)days.push(i)});if
 var o=st.o,P=o.p||{be:2,fr:1,it:1,as:1,mx:1,es:1},fx=(o.d[6]&&o.dim&&o.dim.on)?["dim"]:[];o.tm=o.tm||[20,20,20,20,20,20,20];
 if(fx.length)days=days.filter(function(d){return d!=6});var dimOn=fx.length>0,F=o.fx||{},fd=days.filter(function(d){return F[d]&&R[F[d]]&&F[d]!="dim"});days=days.filter(function(d){return fd.indexOf(d)<0});fd.forEach(function(d){fx.push(F[d])});
 var ks=Object.keys(R).filter(function(k){return k!="dim"&&cOn(R[k].p)&&av(k)&&fx.indexOf(k)<0}),N=Math.min(days.length,ks.length),best=[],bs=1e9;
+if(!ks.length&&!fx.length&&rest().length){disc();return}
 var ds=sh(days).sort(function(a,b){return o.tm[a]-o.tm[b]}),ls=ds.map(function(d){return o.tm[d]});
 for(var t=0;t<4000&&N;t++){var c=t%2?sh(ks).slice(0,N).sort(function(a,b){return R[a].t-R[b].t}):pkT(ks,ls,N),c2=c.concat(fx),sc=0;["mer","qui","sou"].forEach(function(g){sc+=Math.abs(c2.filter(function(k){return R[k].g==g}).length-o[g])});sc+=cPen(c2);c.forEach(function(k,i){if(R[k].t>ls[i])sc+=10;sc+=pr(k)});if(sc<bs){bs=sc;best=c}if(sc<=0)break}
 var M=[null,null,null,null,null,null,null];if(dimOn)M[6]="dim";fd.forEach(function(d){M[d]=F[d]});ds.forEach(function(d,i){if(best[i])M[d]=best[i]});st.M=M;st.c={};st.o.hm={};save();st.v=0;view()}
