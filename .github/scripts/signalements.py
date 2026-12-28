@@ -47,13 +47,13 @@ for r in rows:
     cle = fh(r.get("foyer"))
     r["foyer"] = "(masque, cle " + cle + ")"  # le vrai code ne doit pas apparaitre dans le depot public
     FOY = (f"- Cle foyer : `{cle}`\n"
-           "Princesse : tout plat demande ou toute correction va dans princesse/foyers.js, RF['" + cle + "'] (ce foyer seulement), "
-           "jamais dans recettes.js / rapides.js / decouvrir.js.\n")
+           "Princesse : une CORRECTION va dans princesse/foyers.js, RF['" + cle + "'] (ce foyer seulement) ; "
+           "un NOUVEAU plat va dans princesse/decouvrir.js (RP), propose a tous les foyers.\n")
     if r.get("plat_id") == "demande":
         titre = f"[signalement #{r['id']}] {r.get('appli','?')} : {r.get('plat_nom') or 'Demande de plats'}"
         corps = ("Demande de nouveaux plats envoyee depuis l'appli.\n\n"
                  "A faire : trouver de vraies recettes sourcees (aucun plat du Maghreb, du Moyen-Orient ni turc), les ajouter a valider "
-                 "dans « Nouveaux plats a decouvrir » : princesse/foyers.js (RF[cle foyer], cles y… numerotation commune) si Appli = princesse, "
+                 "dans « Nouveaux plats a decouvrir » : princesse/decouvrir.js (RP, cle y… suivante, propose a tous les foyers) si Appli = princesse, "
                  "recette/decouvrir.js (RN, cles z…) si Appli = recette ; jamais directement dans les menus.\n\n"
                  f"- Appli : {r.get('appli')}\n- Personnes : {r.get('personnes')}\n- Date : {r.get('created_at')}\n" + (FOY if r.get('appli') == 'princesse' else '') + "\n"
                  f"### Message\n\n{r.get('message') or '(vide)'}\n\n"
